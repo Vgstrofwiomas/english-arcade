@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSI1MCUiIGN5PSItMTAlIiByPSI5MCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI2M2I1YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMTUyMiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMTAxNTIyIi8+PHJlY3QgeD0iMTM2IiB5PSIxMzYiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTYiIGZpbGw9IiMzNWM5ODIiLz48dGV4dCB4PSIyNTYiIHk9IjI5NiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjEzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzA4MjQxOSIgbGV0dGVyLXNwYWNpbmc9Ii00Ij5FQTwvdGV4dD48Y2lyY2xlIGN4PSIyNTYiIGN5PSIzNDQiIHI9IjAiIGZpbGw9Im5vbmUiLz48L3N2Zz4=">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Arcade">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="English Arcade — 4 offline English party games: Word Rush, 5 Seconds Rule, Odd One Out, Who Am I?">
+<title>English Arcade — 4 in 1</title>
+<style>
+:root{--bg:#101522;--panel:#1a2334;--panel2:#222e43;--text:#f4f7fb;--muted:#a8b4c7;--green:#35c982;--yellow:#f3bd4f;--red:#f05b68;--blue:#79a9ff;--line:#344258}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -15%,#263b5b 0,var(--bg) 48%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center;padding:22px}
+button,select{font:inherit}button{border:0;cursor:pointer;transition:transform .15s,filter .15s}button:active{transform:scale(.97)}button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.app{width:min(760px,100%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.04em;font-size:1.15rem}.brand span{color:var(--green)}.small{color:var(--muted);font-size:.85rem}
+.screen{animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,var(--panel),#172031);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,5vw,34px);box-shadow:0 22px 70px #0005}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.03;margin:5px 0 10px;letter-spacing:-.045em}h2{margin:0 0 8px;font-size:1.5rem}.lead{color:var(--muted);line-height:1.55;margin:0 0 25px}
+.field{margin:22px 0}.field label{display:block;font-weight:750;margin-bottom:10px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.choices.three{grid-template-columns:repeat(3,1fr)}.choices.two{grid-template-columns:repeat(2,1fr)}
+.choice{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:14px 8px;border-radius:14px;font-weight:800}.choice.active{border-color:var(--green);background:#183b36;box-shadow:inset 0 0 0 1px var(--green)}.choice small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.toggleline{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--panel2);border-radius:15px;padding:15px}.switch{width:52px;height:30px;border-radius:30px;background:#526078;padding:4px;flex:none}.switch:after{content:"";display:block;width:22px;height:22px;background:white;border-radius:50%;transition:transform .2s}.switch.on{background:var(--green)}.switch.on:after{transform:translateX(22px)}
+.primary{background:var(--green);color:#082419;font-weight:900;border-radius:15px;padding:17px 22px;width:100%;font-size:1.05rem;margin-top:22px}.subtle{color:var(--muted);background:transparent;padding:10px;text-decoration:underline;text-underline-offset:3px}.menu-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.gamehead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:17px;gap:10px}.scorebox{text-align:right}.score{font-size:1.5rem;font-weight:900}.timer{font-variant-numeric:tabular-nums;font-size:2.2rem;font-weight:950;letter-spacing:-.04em;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:7px 18px;min-width:112px;text-align:center}.timer.danger{color:var(--red);border-color:var(--red);animation:pulse .7s infinite alternate}@keyframes pulse{to{box-shadow:0 0 22px #f05b6855}}
+.progress{height:5px;background:#2a3549;border-radius:8px;overflow:hidden;margin-bottom:16px}.progress>div{height:100%;background:var(--green);width:0;transition:width .2s}
+.card{background:linear-gradient(155deg,#fff,#edf2f8);color:#182235;border-radius:26px;padding:clamp(23px,6vw,42px);text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;box-shadow:0 20px 55px #0004;animation:cardin .25s ease}@keyframes cardin{from{opacity:.5;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+.leveltag{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:#66758d;font-weight:900}.word{font-size:clamp(2.5rem,9vw,4.6rem);font-weight:950;letter-spacing:-.055em;line-height:1.05;margin:17px 0 8px;overflow-wrap:anywhere}.pos{color:#718096;font-size:.9rem;font-style:italic}
+.taboo{margin:25px auto 0;max-width:440px;width:100%;background:#fff1f1;border:1px solid #ffd0d4;border-radius:16px;padding:13px 16px}.taboo-title{font-size:.7rem;font-weight:950;letter-spacing:.13em;color:#d74755;text-transform:uppercase;margin-bottom:9px}.taboo-words{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.taboo-words span{color:#c72e40;background:#ffe0e2;border-radius:9px;padding:7px 11px;font-weight:800;font-size:.9rem}
+.hints{margin-top:15px;color:#dce5f3}.hints summary{cursor:pointer;color:#b7c7df;font-weight:750;text-align:center;padding:8px}.hintlist{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:8px 0 0}.hintlist span{background:#27364c;border:1px solid #40516b;border-radius:20px;padding:8px 12px;font-size:.82rem}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:17px}.action{min-height:76px;border-radius:17px;font-weight:950;font-size:1rem;padding:12px 5px}.action small{display:block;font-weight:650;font-size:.72rem;opacity:.8;margin-top:4px}.action:disabled{opacity:.4;cursor:default}.guess{background:var(--green);color:#082719}.skip{background:var(--yellow);color:#342608}.red{background:var(--red);color:#fff}
+.actions.two{grid-template-columns:1fr 1fr}.profile{display:flex;align-items:center;gap:10px;position:relative}.pname{display:flex;flex-direction:column;align-items:flex-end;font-weight:850;line-height:1.15}.avatar{width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--green);overflow:hidden;background:var(--panel2);flex:none}.avatar img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.bubble{position:absolute;top:calc(100% + 12px);right:0;z-index:10;width:max-content;max-width:min(260px,78vw);background:#fff;color:#182235;font-weight:800;font-size:.9rem;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px #0006;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .2s,transform .2s,visibility .2s}.bubble:before{content:"";position:absolute;top:-6px;right:18px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}.bubble.show{opacity:1;visibility:visible;transform:none}.game-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:14px}
+.final-score{font-size:4.5rem;line-height:1;font-weight:950;letter-spacing:-.06em;margin:15px 0}.results{margin-top:24px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:16px}.result-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);align-items:center}.result-row:last-child{border-bottom:0}.result-word{font-weight:850}.translation{color:var(--muted);font-size:.85rem;margin-top:3px}.status{font-size:.75rem;font-weight:900;padding:6px 9px;border-radius:20px;white-space:nowrap}.status.guessed,.status.done,.status.correct{color:#72e4ad;background:#174333}.status.skipped,.status.partial{color:#f5cd73;background:#4a3a1a}.status.redword,.status.failed,.status.wrong,.status.gaveup{color:#ff9da5;background:#4b222a}
+.empty{text-align:center;color:var(--muted);padding:22px}.hidden{display:none!important}
+/* hub + new modes */
+.hubgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.gcard{text-align:left;background:linear-gradient(145deg,var(--panel),#172031);border:1px solid var(--line);border-radius:22px;padding:20px;color:var(--text);display:flex;flex-direction:column;gap:8px;min-height:205px;box-shadow:0 14px 40px #0004;transition:transform .15s,border-color .15s}
+.gcard:hover{border-color:var(--green);transform:translateY(-3px)}.gicon{font-size:2.1rem;line-height:1}.gtitle{font-weight:900;font-size:1.2rem;letter-spacing:-.02em}.gdesc{color:var(--muted);font-size:.9rem;line-height:1.45;flex:1}.gtag{align-self:flex-start;font-size:.72rem;font-weight:900;letter-spacing:.1em;color:var(--green);background:#183b36;border-radius:20px;padding:5px 10px}.gprog{font-size:.75rem;color:var(--muted)}
+.backrow{margin-bottom:8px}.back{background:transparent;color:var(--muted);font-weight:800;padding:8px 2px;font-size:.95rem}.back:hover{color:var(--text)}
+.promptcard{min-height:260px}.prompt{font-size:clamp(1.7rem,6vw,2.9rem);font-weight:950;letter-spacing:-.04em;line-height:1.12;margin:18px 0 6px;overflow-wrap:anywhere}.timeup{color:#d74755;font-weight:900;margin-top:10px;min-height:1.3em}
+.hintbody{background:#27364c;border:1px solid #40516b;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:.9rem;line-height:1.55;color:#dce5f3}.hintbody b{color:#fff}
+.oddgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.odd{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:18px;padding:30px 10px;font-weight:900;font-size:clamp(1.3rem,5vw,2rem);overflow-wrap:anywhere;letter-spacing:-.02em}.odd:hover:not(:disabled){border-color:var(--blue)}.odd.ok{border-color:var(--green);background:#183b36}.odd.bad{border-color:var(--red);background:#4b222a}.odd:disabled{cursor:default}
+.fb{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:16px}.verdict{font-weight:950;font-size:1.15rem}.verdict.ok{color:#72e4ad}.verdict.bad{color:#ff9da5}.expl{margin:8px 0 12px;line-height:1.5;font-weight:650}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{background:#27364c;border:1px solid #40516b;border-radius:20px;padding:7px 12px;font-size:.84rem}
+.clue{background:#eef3fa;border-left:5px solid #35c982;border-radius:12px;padding:12px 14px;text-align:left;margin-top:10px;color:#182235;font-weight:700;line-height:1.45;animation:cardin .25s ease}.clue small{display:block;color:#66758d;font-weight:900;font-size:.7rem;letter-spacing:.1em;margin-bottom:3px}.clue.dim{opacity:.55}
+.bigemoji{font-size:4.4rem;line-height:1.1;margin:8px 0}.reveal{animation:cardin .3s ease}.ptsbadge{display:inline-block;margin:8px auto 0;background:#e3f7ec;color:#13794c;font-weight:950;border-radius:20px;padding:7px 14px;font-size:.9rem}
+.cheat{margin-top:14px}.cheat summary{cursor:pointer;color:#b7c7df;font-weight:750;text-align:center;padding:8px}
+.nextbtn{margin-top:14px}
+@media(max-width:520px){body{padding:13px}.top{margin-bottom:14px}.choices{gap:6px}.choice{padding:12px 4px;font-size:.88rem}.choice small{font-size:.68rem}.gamehead{grid-template-columns:1fr auto 1fr}.timer{font-size:1.8rem;min-width:92px;padding:7px 10px}.action{min-height:82px;font-size:.88rem}.card{min-height:310px}.game-note{font-size:.7rem}.hubgrid{grid-template-columns:1fr}.gcard{min-height:0}.odd{padding:24px 6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.pwa-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);z-index:50;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 24px));background:var(--panel2);color:var(--text);border:1px solid var(--green);border-radius:16px;padding:12px 16px;font-weight:700;font-size:.9rem;box-shadow:0 14px 40px #0008;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.pwa-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.pwa-toast button{background:var(--green);color:#082419;font-weight:900;border-radius:10px;padding:8px 12px;flex:none}.pwa-toast .x{background:transparent;color:var(--muted);padding:6px 8px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="brand">ENGLISH<span>ARCADE</span> <span style="color:var(--muted);font-size:.68rem">4 IN 1</span></div><div class="profile"><div class="pname">Vegas<span class="small">Player</span></div><button type="button" class="avatar" id="avatar" aria-label="Vegas — tap the avatar"><img alt="Vegas avatar" src="data:image/jpeg;base64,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"></button><div class="bubble" id="bubble" role="status" aria-live="polite">Where are you looking, asshole?</div></div></header>
+ <main>
+
+  <!-- HUB -->
+  <section id="hub" class="screen">
+   <div class="small">ENGLISH PARTY GAMES · WORKS OFFLINE</div><h1>Choose your game.</h1><p class="lead" style="margin-bottom:0">Four mini-games to practise English with friends. Pick one to start.</p>
+   <div class="hubgrid">
+    <button class="gcard" data-game="wr"><div class="gicon">🎯</div><div class="gtitle">Word Rush</div><div class="gtag">A1–B2</div><div class="gdesc">Alias / Taboo. Explain the word without saying it or the red words before the timer ends.</div><div class="gprog" id="hubProgWr"></div></button>
+    <button class="gcard" data-game="fsr"><div class="gicon">⏱️</div><div class="gtitle">5 Seconds Rule</div><div class="gtag">A1–A2</div><div class="gdesc">Name 3 things on the card before the time runs out. Fast thinking, simple words.</div><div class="gprog" id="hubProgFsr"></div></button>
+    <button class="gcard" data-game="ooo"><div class="gicon">🔍</div><div class="gtitle">Odd One Out</div><div class="gtag">A1–A2</div><div class="gdesc">Find the word that does not belong in the group of four and explain why.</div><div class="gprog" id="hubProgOoo"></div></button>
+    <button class="gcard" data-game="wai"><div class="gicon">🕵️</div><div class="gtitle">Who Am I?</div><div class="gtag">A1–A2</div><div class="gdesc">Guess the hidden word from three clues. Fewer clues means more points.</div><div class="gprog" id="hubProgWai"></div></button>
+   </div>
+  </section>
+
+  <!-- WORD RUSH -->
+  <section id="menu" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">WORD RUSH · THE WORD-GUESSING CHALLENGE</div><h1>Make them<br>guess the word.</h1><p class="lead">Explain the English word without saying it — or the forbidden words. How many can your team guess?</p>
+   <div class="field"><label>Choose your level</label><div class="choices" id="levels">
+    <button class="choice active" data-value="A1">A1<small>Beginner</small></button><button class="choice" data-value="A2">A2<small>Elementary</small></button><button class="choice" data-value="B1">B1<small>Intermediate</small></button><button class="choice" data-value="B2">B2<small>Upper-Int.</small></button>
+   </div></div>
+   <div class="field"><label>Round duration</label><div class="choices three" id="durations"><button class="choice" data-value="30">30 sec</button><button class="choice active" data-value="60">60 sec</button><button class="choice" data-value="90">90 sec</button></div></div>
+   <div class="field"><div class="toggleline"><div><b>Red words</b><div class="small">Forbidden words on each card</div></div><button id="toggle" class="switch on" role="switch" aria-checked="true" aria-label="Toggle red words"></button></div></div>
+   <div class="field" style="margin-top:-8px"><div class="toggleline"><div><b>Skip costs −1</b><div class="small">Off: skipping is free</div></div><button id="toggle2" class="switch" role="switch" aria-checked="false" aria-label="Toggle skip penalty"></button></div></div>
+   <button id="start" class="primary">Start Game →</button>
+   <div class="menu-foot"><span class="small" id="progressInfo">Your used-word progress is saved on this device.</span><button id="reset" class="subtle">Reset used words (all levels)</button></div>
+  </section>
+
+  <section id="game" class="screen hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="gamehead"><div><div class="small">ROUND SCORE</div><div class="score" id="score">0</div></div><div id="timer" class="timer">60</div><div class="scorebox"><div class="small">WORDS PLAYED</div><div class="score" id="played">0</div></div></div>
+   <div class="progress"><div id="progressBar"></div></div>
+   <article class="card" id="card">
+    <div class="leveltag" id="cardLevel">A1 • BEGINNER</div><div class="word" id="word">apple</div><div class="pos" id="pos">noun</div>
+    <div class="taboo" id="taboo"><div class="taboo-title">⚠ Red words — don't say these</div><div class="taboo-words" id="tabooWords"></div></div>
+   </article>
+   <details class="hints"><summary>Need a hint? Useful explaining phrases ▾</summary><div class="hintlist"><span>It's a thing that...</span><span>You use it when...</span><span>It's the opposite of...</span><span>It looks / feels like...</span><span>It's a person who...</span><span>You can find it in...</span></div></details>
+   <div class="actions"><button class="action guess" id="guessed">✓ Guessed<small>+1 point · →</small></button><button class="action skip" id="skip">↷ Skip<small id="skipLbl">0 points · ↓</small></button><button class="action red" id="red">✕ Red Word<small>−1 point · ←</small></button></div>
+   <div class="game-note">Explain in English. Don't say the target or any red word.</div>
+  </section>
+
+  <section id="results" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">ROUND COMPLETE</div><h1>Great effort!</h1><p class="lead">Here's your round recap. Review the words and their meanings.</p>
+   <div class="small">YOUR FINAL SCORE</div><div class="final-score" id="finalScore">0</div><div class="small" id="resultSummary"></div>
+   <div class="results" id="resultList"></div>
+   <button id="again" class="primary">Play Again ↻</button><button id="home" class="subtle" style="width:100%;margin-top:8px">Back to menu</button>
+  </section>
+
+  <!-- 5 SECONDS RULE -->
+  <section id="fsrMenu" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">5 SECONDS RULE · A1–A2</div><h1>Name 3 things.<br>Fast!</h1><p class="lead">Read the task and name three things before the timer ends. Be quick and keep it simple.</p>
+   <div class="field"><label>Level</label><div class="choices two" id="fsrLevels"><button class="choice active" data-value="A1">A1<small>Beginner</small></button><button class="choice" data-value="A2">A2<small>Elementary</small></button></div></div>
+   <div class="field"><label>Time per card</label><div class="choices three" id="fsrSecs"><button class="choice" data-value="7">7 sec</button><button class="choice active" data-value="10">10 sec</button><button class="choice" data-value="15">15 sec</button></div></div>
+   <div class="field"><label>Cards in the round</label><div class="choices three" id="fsrCount"><button class="choice active" data-value="10">10</button><button class="choice" data-value="15">15</button><button class="choice" data-value="20">20</button></div></div>
+   <button id="fsrStart" class="primary">Start Game →</button>
+   <div class="menu-foot"><span class="small" id="fsrInfo"></span><button id="fsrReset" class="subtle">Reset used cards (all levels)</button></div>
+  </section>
+
+  <section id="fsrGame" class="screen hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="gamehead"><div><div class="small">SCORE</div><div class="score" id="fsrScore">0</div></div><div id="fsrTimer" class="timer">10</div><div class="scorebox"><div class="small">CARD</div><div class="score" id="fsrPos">1/10</div></div></div>
+   <div class="progress"><div id="fsrBar"></div></div>
+   <article class="card promptcard" id="fsrCard"><div class="leveltag" id="fsrLevelTag">A1</div><div class="prompt" id="fsrPrompt"></div><div class="timeup" id="fsrTimeUp"></div></article>
+   <details class="hints" id="fsrDetails"><summary>Stuck? Show examples &amp; Russian ▾</summary><div class="hintbody" id="fsrHint"></div></details>
+   <div class="actions two"><button class="action guess" id="fsrDone">✓ Done<small>+1 point · →</small></button><button class="action red" id="fsrFail">✕ Failed / Skip<small>0 points · ←</small></button></div>
+   <div class="game-note">Name 3 different things. The other players decide: done or failed.</div>
+  </section>
+
+  <section id="fsrResults" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">ROUND COMPLETE</div><h1>Time's up!</h1><p class="lead">Here are your cards. Review the tasks and translations.</p>
+   <div class="small">YOUR FINAL SCORE</div><div class="final-score" id="fsrFinal">0</div><div class="small" id="fsrSummary"></div>
+   <div class="results" id="fsrList"></div>
+   <button id="fsrAgain" class="primary">Play Again ↻</button><button id="fsrHome" class="subtle" style="width:100%;margin-top:8px">Back to settings</button>
+  </section>
+
+  <!-- ODD ONE OUT -->
+  <section id="oooMenu" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">ODD ONE OUT · A1–A2</div><h1>Which one<br>is different?</h1><p class="lead">Four words. Three belong together. Tap the odd one and say why in a simple English sentence.</p>
+   <div class="field"><label>Level</label><div class="choices two" id="oooLevels"><button class="choice active" data-value="A1">A1<small>Beginner</small></button><button class="choice" data-value="A2">A2<small>Elementary</small></button></div></div>
+   <div class="field"><label>Mode</label><div class="choices two" id="oooModes"><button class="choice active" data-value="practice">Practice<small>No timer</small></button><button class="choice" data-value="blitz">Blitz<small>60 seconds</small></button></div></div>
+   <button id="oooStart" class="primary">Start Game →</button>
+   <div class="menu-foot"><span class="small" id="oooInfo"></span><button id="oooReset" class="subtle">Reset used sets (all levels)</button></div>
+  </section>
+
+  <section id="oooGame" class="screen hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="gamehead"><div><div class="small">CORRECT</div><div class="score" id="oooScore">0</div></div><div id="oooTimer" class="timer">--</div><div class="scorebox"><div class="small">ANSWERED</div><div class="score" id="oooPlayed">0</div></div></div>
+   <div class="progress"><div id="oooBar"></div></div>
+   <div class="small" id="oooLevelTag" style="text-align:center;margin-bottom:10px;letter-spacing:.12em;font-weight:800">Tap the odd word</div>
+   <div class="oddgrid" id="oooGrid"></div>
+   <div class="fb hidden" id="oooFb"><div class="verdict" id="oooVerdict"></div><div class="expl" id="oooExpl"></div><div class="chips" id="oooChips"></div></div>
+   <button class="primary nextbtn hidden" id="oooNext">Next →</button>
+   <details class="hints cheat"><summary>Need help? Useful sentences ▾</summary><div class="hintlist"><span>"...is different because..."</span><span>"Three are..., one is..."</span><span>"You can't... with..."</span><span>"The others are all..."</span><span>"You can eat / wear / use..."</span></div></details>
+   <div style="text-align:center"><button class="subtle" id="oooFinish">Finish round</button></div>
+   <div class="game-note">Keys: 1–4 choose a word · Enter / Space next</div>
+  </section>
+
+  <section id="oooResults" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">ROUND COMPLETE</div><h1>Sharp eyes!</h1><p class="lead">Review each set and the odd word.</p>
+   <div class="small">CORRECT ANSWERS</div><div class="final-score" id="oooFinal">0</div><div class="small" id="oooSummary"></div>
+   <div class="results" id="oooList"></div>
+   <button id="oooAgain" class="primary">Play Again ↻</button><button id="oooHome" class="subtle" style="width:100%;margin-top:8px">Back to settings</button>
+  </section>
+
+  <!-- WHO AM I -->
+  <section id="waiMenu" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">WHO AM I? · A1–A2</div><h1>Guess the<br>hidden word.</h1><p class="lead">Read the clues one by one. Guess early to win 3 points. Every extra clue costs a point.</p>
+   <div class="field"><label>Level</label><div class="choices two" id="waiLevels"><button class="choice active" data-value="A1">A1<small>Beginner</small></button><button class="choice" data-value="A2">A2<small>Elementary</small></button></div></div>
+   <div class="field"><label>Riddles in the round</label><div class="choices two" id="waiCount"><button class="choice active" data-value="10">10</button><button class="choice" data-value="15">15</button></div></div>
+   <button id="waiStart" class="primary">Start Game →</button>
+   <div class="menu-foot"><span class="small" id="waiInfo"></span><button id="waiReset" class="subtle">Reset used riddles (all levels)</button></div>
+  </section>
+
+  <section id="waiGame" class="screen hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="gamehead"><div><div class="small">SCORE</div><div class="score" id="waiScore">0</div></div><div id="waiPts" class="timer">3 pts</div><div class="scorebox"><div class="small">RIDDLE</div><div class="score" id="waiPos">1/10</div></div></div>
+   <div class="progress"><div id="waiBar"></div></div>
+   <article class="card" id="waiCard" style="min-height:300px;justify-content:flex-start">
+    <div class="leveltag" id="waiLevelTag">A1</div>
+    <div class="bigemoji" id="waiEmoji">❓</div>
+    <div class="leveltag" id="waiHeading">WHO AM I?</div>
+    <div id="waiClues"></div>
+    <div class="reveal hidden" id="waiReveal"><div class="word" id="waiWord" style="font-size:clamp(2rem,8vw,3.4rem);margin:6px 0 4px"></div><div class="pos" id="waiRu"></div><div class="ptsbadge" id="waiBadge"></div></div>
+   </article>
+   <div class="actions" id="waiActions"><button class="action skip" id="waiNextClue">Show Next Clue<small id="waiNextLbl">−1 point</small></button><button class="action guess" id="waiGuess">✓ Guessed!<small id="waiGuessLbl">+3 points</small></button><button class="action red" id="waiGiveUp">Give Up<small>0 points</small></button></div>
+   <button class="primary nextbtn hidden" id="waiNext">Next →</button>
+   <div class="game-note">Say your guess out loud, then press Guessed! if it is right.</div>
+  </section>
+
+  <section id="waiResults" class="screen panel hidden">
+   <div class="backrow"><button class="back" data-back>← All Games</button></div>
+   <div class="small">ROUND COMPLETE</div><h1>Good detective!</h1><p class="lead">Here are all the riddles and your points.</p>
+   <div class="small">YOUR FINAL SCORE</div><div class="final-score" id="waiFinal">0</div><div class="small" id="waiSummary"></div>
+   <div class="results" id="waiList"></div>
+   <button id="waiAgain" class="primary">Play Again ↻</button><button id="waiHome" class="subtle" style="width:100%;margin-top:8px">Back to settings</button>
+  </section>
+
+ </main>
+</div>
+<script>
+"use strict";
+/* ================= DATA ================= */
+const BANK = {
+A1: [["apple","noun","яблоко",["fruit","red","tree","eat"]],["house","noun","дом",["home","live","rooms","building"]],["water","noun","вода",["drink","liquid","glass","thirsty"]],["school","noun","школа",["teacher","student","study","class"]],["book","noun","книга",["read","pages","story","library"]],["chair","noun","стул",["sit","furniture","table","legs"]],["window","noun","окно",["glass","look","curtains","open"]],["family","noun","семья",["mother","father","children","relatives"]],["friend","noun","друг",["person","together","know","best"]],["morning","noun","утро",["wake","breakfast","sunrise","early"]],["bread","noun","хлеб",["food","bake","sandwich","flour"]],["milk","noun","молоко",["white","cow","drink","cheese"]],["dog","noun","собака",["animal","bark","pet","puppy"]],["cat","noun","кошка",["animal","meow","pet","kitten"]],["car","noun","машина",["drive","road","wheels","vehicle"]],["phone","noun","телефон",["call","mobile","screen","message"]],["table","noun","стол",["furniture","eat","chair","legs"]],["bed","noun","кровать",["sleep","bedroom","pillow","mattress"]],["sun","noun","солнце",["sky","hot","yellow","day"]],["rain","noun","дождь",["water","clouds","wet","umbrella"]],["happy","adj","счастливый",["glad","smile","good","feeling"]],["sad","adj","грустный",["unhappy","cry","feeling","tears"]],["big","adj","большой",["large","huge","opposite","size"]],["small","adj","маленький",["little","tiny","opposite","size"]],["hot","adj","горячий",["warm","fire","summer","temperature"]],["cold","adj","холодный",["winter","ice","freeze","temperature"]],["beautiful","adj","красивый",["pretty","lovely","attractive","nice"]],["tired","adj","уставший",["sleepy","energy","rest","exhausted"]],["hungry","adj","голодный",["food","eat","stomach","meal"]],["easy","adj","лёгкий",["simple","difficult","hard","task"]],["run","verb","бегать",["fast","legs","jog","race"]],["walk","verb","ходить",["feet","slowly","steps","go"]],["eat","verb","есть",["food","mouth","meal","hungry"]],["drink","verb","пить",["water","thirsty","cup","liquid"]],["sleep","verb","спать",["bed","night","dream","tired"]],["read","verb","читать",["book","words","pages","text"]],["write","verb","писать",["pen","paper","letters","words"]],["speak","verb","говорить",["talk","say","language","voice"]],["listen","verb","слушать",["hear","sound","music","ears"]],["open","verb","открывать",["close","door","unlock","start"]],["teacher","noun","учитель",["school","class","student"]],["mother","noun","мама",["father","child","woman"]],["father","noun","папа",["mother","child","man"]],["moon","noun","луна",["night","sky","star"]],["tree","noun","дерево",["leaf","green","wood"]],["flower","noun","цветок",["garden","rose","smell"]],["door","noun","дверь",["open","close","room"]],["shoes","noun","обувь",["foot","wear","socks"]],["hat","noun","шляпа",["head","wear","cap"]],["bus","noun","автобус",["road","stop","passengers"]],["train","noun","поезд",["station","rail","ticket"]],["fish","noun","рыба",["sea","swim","water"]],["bird","noun","птица",["fly","wing","sky"]],["egg","noun","яйцо",["chicken","breakfast","yellow"]],["snow","noun","снег",["cold","white","winter"]],["hand","noun","рука",["finger","arm","five"]],["eye","noun","глаз",["see","face","look"]],["breakfast","noun","завтрак",["morning","eat","meal"]],["banana","noun","банан",["fruit","yellow","monkey"]],["orange","noun","апельсин",["fruit","juice","colour"]],["tea","noun","чай",["drink","hot","cup"]],["juice","noun","сок",["fruit","drink","glass"]],["rice","noun","рис",["Asian","white","grain"]],["meat","noun","мясо",["beef","eat","animal"]],["chicken","noun","курица",["bird","egg","meat"]],["potato","noun","картошка",["chips","vegetable","fry"]],["tomato","noun","помидор",["red","salad","vegetable"]],["soup","noun","суп",["hot","spoon","bowl"]],["sugar","noun","сахар",["sweet","white","tea"]],["salt","noun","соль",["food","sea","taste"]],["cake","noun","торт",["birthday","sweet","bake"]],["chocolate","noun","шоколад",["sweet","brown","bar"]],["room","noun","комната",["house","bed","walls"]],["floor","noun","пол",["walk","ground","carpet"]],["wall","noun","стена",["house","paint","brick"]],["key","noun","ключ",["lock","door","open"]],["lamp","noun","лампа",["light","table","bulb"]],["clock","noun","часы",["time","wall","hour"]],["bag","noun","сумка",["carry","school","hold"]],["pen","noun","ручка",["write","ink","paper"]],["pencil","noun","карандаш",["write","draw","rubber"]],["paper","noun","бумага",["write","white","sheet"]],["baby","noun","малыш",["small","cry","mother"]],["girl","noun","девочка",["boy","female","child"]],["boy","noun","мальчик",["girl","male","child"]],["brother","noun","брат",["sister","family","boy"]],["sister","noun","сестра",["brother","family","girl"]],["grandmother","noun","бабушка",["old","mother","family"]],["grandfather","noun","дедушка",["old","father","family"]],["uncle","noun","дядя",["aunt","family","father"]],["son","noun","сын",["boy","child","parents"]],["daughter","noun","дочь",["girl","child","parents"]],["king","noun","король",["queen","crown","country"]],["queen","noun","королева",["king","crown","woman"]],["bike","noun","велосипед",["wheels","ride","pedal"]],["boat","noun","лодка",["water","sea","sail"]],["plane","noun","самолёт",["fly","sky","airport"]],["taxi","noun","такси",["car","driver","pay"]],["street","noun","улица",["road","city","walk"]],["city","noun","город",["big","town","people"]],["park","noun","парк",["trees","walk","play"]],["shop","noun","магазин",["buy","sell","money"]],["market","noun","рынок",["buy","fruit","sell"]],["river","noun","река",["water","flow","bridge"]],["lake","noun","озеро",["water","swim","fish"]],["sea","noun","море",["water","salt","waves"]],["forest","noun","лес",["trees","wolf","green"]],["grass","noun","трава",["green","garden","cut"]],["star","noun","звезда",["night","sky","shine"]],["sky","noun","небо",["blue","clouds","birds"]],["cloud","noun","облако",["sky","white","rain"]],["wind","noun","ветер",["blow","air","storm"]],["fire","noun","огонь",["hot","burn","flame"]],["ice","noun","лёд",["cold","water","frozen"]],["mouth","noun","рот",["teeth","eat","speak"]],["nose","noun","нос",["smell","face","breathe"]],["ear","noun","ухо",["hear","head","listen"]],["face","noun","лицо",["head","eyes","nose"]],["hair","noun","волосы",["head","brush","long"]],["arm","noun","рука",["hand","body","elbow"]],["leg","noun","нога",["foot","knee","walk"]],["foot","noun","ступня",["shoe","leg","walk"]],["finger","noun","палец",["hand","five","ring"]],["head","noun","голова",["hair","neck","brain"]],["tooth","noun","зуб",["mouth","dentist","brush"]],["shirt","noun","рубашка",["wear","clothes","sleeves"]],["dress","noun","платье",["woman","wear","skirt"]],["coat","noun","пальто",["winter","warm","wear"]],["socks","noun","носки",["feet","wear","pair"]],["glasses","noun","очки",["eyes","see","wear"]],["ball","noun","мяч",["round","kick","game"]],["toy","noun","игрушка",["child","play","doll"]],["song","noun","песня",["sing","music","words"]],["picture","noun","картина",["draw","photo","wall"]],["letter","noun","письмо",["post","write","envelope"]],["name","noun","имя",["call","person","surname"]],["week","noun","неделя",["seven","days","Monday"]],["year","noun","год",["twelve","months","birthday"]],["money","noun","деньги",["buy","pay","coins"]],["cow","noun","корова",["milk","farm","animal"]],["horse","noun","лошадь",["ride","farm","fast"]],["pig","noun","свинья",["farm","pink","animal"]],["duck","noun","утка",["bird","water","quack"]],["mouse","noun","мышь",["cat","small","cheese"]],["lion","noun","лев",["king","jungle","roar"]],["monkey","noun","обезьяна",["banana","tree","animal"]],["elephant","noun","слон",["big","trunk","grey"]],["snake","noun","змея",["long","poison","reptile"]],["rabbit","noun","кролик",["ears","carrot","jump"]],["bear","noun","медведь",["forest","honey","brown"]],["old","adj","старый",["young","age","new"]],["new","adj","новый",["old","buy","fresh"]],["young","adj","молодой",["old","age","child"]],["fast","adj","быстрый",["slow","speed","quick"]],["slow","adj","медленный",["fast","speed","turtle"]],["long","adj","длинный",["short","size","time"]],["short","adj","короткий",["long","small","tall"]],["tall","adj","высокий",["short","height","building"]],["clean","adj","чистый",["dirty","wash","tidy"]],["dirty","adj","грязный",["clean","wash","mud"]],["dark","adj","тёмный",["light","night","black"]],["heavy","adj","тяжёлый",["light","weight","lift"]],["funny","adj","смешной",["laugh","joke","comedy"]],["rich","adj","богатый",["poor","money","lots"]],["empty","adj","пустой",["full","nothing","inside"]],["wet","adj","мокрый",["dry","water","rain"]],["loud","adj","громкий",["quiet","noise","music"]],["sweet","adj","сладкий",["sugar","candy","taste"]],["jump","verb","прыгать",["up","legs","high"]],["dance","verb","танцевать",["music","party","move"]],["sing","verb","петь",["song","voice","music"]],["wash","verb","мыть",["water","soap","clean"]],["cry","verb","плакать",["tears","sad","eyes"]],["buy","verb","покупать",["shop","money","pay"]],["sell","verb","продавать",["shop","money","customer"]],["give","verb","давать",["take","present","hand"]],["play","verb","играть",["game","fun","toy"]],["work","verb","работать",["job","office","money"]],["study","verb","учиться",["school","learn","exam"]],["think","verb","думать",["brain","idea","head"]],["wait","verb","ждать",["stand","time","queue"]],["sit","verb","сидеть",["chair","down","stand"]],["climb","verb","лазить",["mountain","up","tree"]],["throw","verb","бросать",["ball","hand","catch"]],["draw","verb","рисовать",["pencil","picture","paper"]],["smile","verb","улыбаться",["happy","mouth","face"]],["help","verb","помогать",["aid","support","assist"]],["love","verb","любить",["heart","like","family"]],["find","verb","находить",["look","search","lost"]],["fly","verb","летать",["bird","sky","wings"]],["drive","verb","водить",["car","road","licence"]],["cut","verb","резать",["knife","scissors","paper"]]],
+A2: [["airport","noun","аэропорт",["plane","fly","travel","terminal"]],["ticket","noun","билет",["buy","seat","train","price"]],["weather","noun","погода",["rain","sunny","forecast","climate"]],["holiday","noun","отпуск; праздник",["vacation","travel","free","summer"]],["restaurant","noun","ресторан",["food","menu","waiter","eat"]],["kitchen","noun","кухня",["cook","food","oven","room"]],["bathroom","noun","ванная",["shower","toilet","wash","sink"]],["neighbour","noun","сосед",["next door","person","live","house"]],["medicine","noun","лекарство",["doctor","sick","tablet","illness"]],["appointment","noun","встреча; запись",["meeting","doctor","time","schedule"]],["message","noun","сообщение",["text","phone","send","words"]],["wallet","noun","кошелёк",["money","cards","pocket","purse"]],["suitcase","noun","чемодан",["luggage","travel","pack","airport"]],["bridge","noun","мост",["river","cross","road","structure"]],["museum","noun","музей",["art","history","visit","exhibits"]],["mountain","noun","гора",["high","climb","hill","peak"]],["village","noun","деревня",["small","town","countryside","houses"]],["traffic","noun","дорожное движение",["cars","road","jam","busy"]],["recipe","noun","рецепт",["cook","ingredients","instructions","food"]],["customer","noun","покупатель",["shop","buy","client","service"]],["careful","adj","осторожный",["attention","safe","mistake","cautious"]],["expensive","adj","дорогой",["cost","money","cheap","price"]],["crowded","adj","переполненный",["people","full","busy","packed"]],["healthy","adj","здоровый",["fit","body","good","illness"]],["dangerous","adj","опасный",["risk","safe","harm","warning"]],["quiet","adj","тихий",["silent","noise","calm","sound"]],["famous","adj","известный",["known","popular","celebrity","well-known"]],["comfortable","adj","удобный",["soft","relaxed","chair","feel"]],["surprised","adj","удивлённый",["unexpected","shocked","reaction","wow"]],["different","adj","другой; отличающийся",["same","unlike","change","not alike"]],["borrow","verb","брать взаймы",["lend","take","return","someone's"]],["choose","verb","выбирать",["select","decide","option","pick"]],["forget","verb","забывать",["remember","mind","lose","memory"]],["improve","verb","улучшать",["better","progress","skill","develop"]],["invite","verb","приглашать",["guest","party","ask","come"]],["prepare","verb","готовить; подготавливать",["ready","plan","get","arrange"]],["repair","verb","чинить",["fix","broken","machine","mend"]],["explain","verb","объяснять",["describe","meaning","tell","clarify"]],["arrive","verb","прибывать",["reach","come","destination","get"]],["compare","verb","сравнивать",["same","different","examine","than"]],["hospital","noun","больница",["doctor","sick","nurse"]],["umbrella","noun","зонт",["rain","wet","open"]],["bicycle","noun","велосипед",["wheel","ride","pedal"]],["pizza","noun","пицца",["cheese","Italian","slice"]],["music","noun","музыка",["song","listen","sound"]],["doctor","noun","врач",["hospital","sick","medicine"]],["police","noun","полиция",["crime","officer","law"]],["library","noun","библиотека",["book","read","quiet"]],["camera","noun","фотоаппарат",["photo","picture","take"]],["garden","noun","сад",["flower","grass","plant"]],["passport","noun","паспорт",["travel","country","airport"]],["bank","noun","банк",["money","card","account"]],["cinema","noun","кинотеатр",["film","movie","popcorn"]],["football","noun","футбол",["ball","goal","team"]],["birthday","noun","день рождения",["cake","party","age"]],["dentist","noun","стоматолог",["teeth","pain","doctor"]],["mirror","noun","зеркало",["look","face","reflection"]],["beach","noun","пляж",["sand","sea","swim"]],["island","noun","остров",["sea","water","land"]],["laundry","noun","стирка",["wash","clothes","dirty"]],["cheese","noun","сыр",["milk","yellow","pizza"]],["coffee","noun","кофе",["drink","cup","morning"]],["jacket","noun","куртка",["coat","wear","cold"]],["lazy","adj","ленивый",["work","tired","bed"]],["cook","verb","готовить",["kitchen","food","chef"]],["swim","verb","плавать",["water","pool","sea"]],["travel","verb","путешествовать",["trip","journey","visit"]],["laugh","verb","смеяться",["funny","joke","smile"]],["pharmacy","noun","аптека",["medicine","buy","pills"]],["supermarket","noun","супермаркет",["food","shop","trolley"]],["hotel","noun","отель",["room","sleep","guest"]],["stadium","noun","стадион",["football","match","fans"]],["theatre","noun","театр",["play","actors","stage"]],["concert","noun","концерт",["music","band","stage"]],["festival","noun","фестиваль",["music","celebrate","crowd"]],["wedding","noun","свадьба",["bride","marry","party"]],["party","noun","вечеринка",["dance","friends","music"]],["present","noun","подарок",["gift","birthday","wrap"]],["invitation","noun","приглашение",["party","send","come"]],["address","noun","адрес",["house","street","live"]],["map","noun","карта",["find","road","country"]],["countryside","noun","сельская местность",["village","fields","city"]],["corner","noun","угол",["street","room","turn"]],["journey","noun","поездка",["travel","trip","long"]],["guide","noun","гид",["tour","show","museum"]],["platform","noun","платформа",["train","station","wait"]],["station","noun","станция",["train","bus","stop"]],["subway","noun","метро",["underground","train","city"]],["engine","noun","двигатель",["car","motor","power"]],["petrol","noun","бензин",["car","fuel","station"]],["passenger","noun","пассажир",["bus","plane","travel"]],["pilot","noun","пилот",["plane","fly","captain"]],["nurse","noun","медсестра",["hospital","doctor","patient"]],["waiter","noun","официант",["restaurant","food","table"]],["chef","noun","шеф-повар",["cook","restaurant","kitchen"]],["engineer","noun","инженер",["build","machines","design"]],["lawyer","noun","юрист",["court","law","legal"]],["artist","noun","художник",["paint","picture","gallery"]],["actor","noun","актёр",["film","play","stage"]],["singer","noun","певец",["song","voice","concert"]],["colleague","noun","коллега",["work","office","together"]],["boss","noun","начальник",["work","manager","office"]],["job","noun","работа",["work","office","money"]],["exam","noun","экзамен",["test","school","pass"]],["homework","noun","домашнее задание",["school","evening","teacher"]],["lesson","noun","урок",["school","teacher","class"]],["subject","noun","предмет",["school","maths","study"]],["university","noun","университет",["student","college","degree"]],["degree","noun","степень",["university","study","graduate"]],["test","noun","тест",["exam","questions","school"]],["result","noun","результат",["exam","score","end"]],["mistake","noun","ошибка",["wrong","correct","error"]],["problem","noun","проблема",["solve","trouble","difficult"]],["idea","noun","идея",["think","plan","brain"]],["secret","noun","секрет",["tell","hidden","private"]],["dream","noun","мечта",["sleep","wish","night"]],["accident","noun","авария",["crash","car","hurt"]],["emergency","noun","чрезвычайная ситуация",["urgent","help","ambulance"]],["pain","noun","боль",["hurt","ache","feel"]],["cough","noun","кашель",["cold","throat","sick"]],["fever","noun","температура",["hot","ill","thermometer"]],["injury","noun","травма",["hurt","break","sport"]],["exercise","noun","упражнение",["gym","sport","body"]],["sport","noun","спорт",["game","team","play"]],["match","noun","матч",["football","team","game"]],["team","noun","команда",["players","together","sport"]],["winner","noun","победитель",["win","prize","first"]],["prize","noun","приз",["win","first","reward"]],["gym","noun","спортзал",["exercise","muscles","sport"]],["swimming","noun","плавание",["pool","water","sport"]],["camping","noun","кемпинг",["tent","forest","outdoors"]],["tent","noun","палатка",["camp","sleep","outdoors"]],["picnic","noun","пикник",["grass","food","park"]],["fridge","noun","холодильник",["cold","food","kitchen"]],["oven","noun","духовка",["bake","hot","cook"]],["sofa","noun","диван",["sit","living room","soft"]],["carpet","noun","ковёр",["floor","soft","room"]],["curtain","noun","штора",["window","close","cloth"]],["pillow","noun","подушка",["bed","head","soft"]],["towel","noun","полотенце",["dry","bath","wet"]],["shampoo","noun","шампунь",["hair","wash","bath"]],["soap","noun","мыло",["wash","hands","clean"]],["toothbrush","noun","зубная щётка",["teeth","clean","paste"]],["scarf","noun","шарф",["neck","winter","warm"]],["gloves","noun","перчатки",["hands","winter","wear"]],["boots","noun","ботинки",["shoes","winter","mud"]],["uniform","noun","форма",["school","wear","work"]],["pocket","noun","карман",["trousers","hold","coat"]],["ring","noun","кольцо",["finger","gold","wedding"]],["tidy","adj","аккуратный",["clean","room","mess"]],["safe","adj","безопасный",["danger","protect","secure"]],["cheap","adj","дешёвый",["expensive","price","low"]],["polite","adj","вежливый",["manners","please","rude"]],["rude","adj","грубый",["polite","manners","bad"]],["shy","adj","застенчивый",["quiet","afraid","people"]],["clever","adj","умный",["smart","brain","idea"]],["friendly","adj","дружелюбный",["kind","nice","smile"]],["delicious","adj","вкусный",["tasty","food","good"]],["fresh","adj","свежий",["new","food","air"]],["spicy","adj","острый",["hot","pepper","food"]],["bored","adj","скучающий",["nothing","boring","tired"]],["afraid","adj","испуганный",["fear","scared","feel"]],["angry","adj","злой",["mad","shout","cross"]],["catch","verb","ловить",["throw","ball","hold"]],["miss","verb","скучать",["lose","late","want"]],["wear","verb","носить",["clothes","put","dress"]],["carry","verb","нести",["bag","hold","hands"]],["pack","verb","упаковывать",["suitcase","bag","travel"]],["visit","verb","навещать",["go","see","friends"]],["meet","verb","встречать",["friend","see","together"]],["send","verb","отправлять",["letter","post","email"]],["receive","verb","получать",["get","letter","gift"]],["remember","verb","помнить",["forget","memory","mind"]],["decide","verb","решать",["choice","choose","mind"]],["cost","verb","стоить",["price","pay","money"]],["pay","verb","платить",["money","cash","card"]],["save","verb","сберегать",["money","keep","bank"]],["spend","verb","тратить",["money","shop","time"]],["win","verb","выигрывать",["lose","game","prize"]],["lose","verb","терять",["find","win","game"]],["hurry","verb","спешить",["fast","late","quick"]],["turn","verb","поворачивать",["left","right","corner"]],["cross","verb","переходить",["road","bridge","street"]],["leave","verb","уходить",["go","depart","stay"]]],
+B1: [["achievement","noun","достижение",["success","goal","accomplish","result"]],["environment","noun","окружающая среда",["nature","planet","pollution","surroundings"]],["opportunity","noun","возможность",["chance","possibility","occasion","take"]],["relationship","noun","отношения",["people","connection","couple","bond"]],["responsibility","noun","ответственность",["duty","task","accountable","job"]],["confidence","noun","уверенность",["believe","yourself","sure","trust"]],["consequence","noun","последствие",["result","effect","outcome","action"]],["challenge","noun","испытание; вызов",["difficult","task","test","overcome"]],["habit","noun","привычка",["routine","repeat","behaviour","regularly"]],["evidence","noun","доказательство",["proof","facts","show","support"]],["decision","noun","решение",["choose","option","make"]],["knowledge","noun","знания",["information","learn","facts","understand"]],["neighbourhood","noun","район; окрестности",["area","local","houses","district"]],["advertisement","noun","реклама",["commercial","product","promote","TV"]],["volunteer","noun","доброволец",["unpaid","help","charity","offer"]],["attitude","noun","отношение; позиция",["opinion","behaviour","mindset","approach"]],["benefit","noun","польза; преимущество",["advantage","useful","positive","gain"]],["transportation","noun","транспорт",["travel","vehicle","public","move"]],["deadline","noun","крайний срок",["due","date","finish","time limit"]],["available","adj","доступный",["free","ready","accessible","obtain"]],["reliable","adj","надёжный",["trust","depend","honest","count on"]],["ambitious","adj","амбициозный",["success","goals","determined","career"]],["convenient","adj","удобный",["easy","practical","suitable","comfortable"]],["aware","adj","осведомлённый",["know","conscious","realise","notice"]],["essential","adj","необходимый",["necessary","important","basic","vital"]],["likely","adj","вероятный",["probably","possible","chance","expected"]],["ordinary","adj","обычный",["normal","usual","common","special"]],["patient","adj","терпеливый",["wait","calm","doctor","time"]],["confusing","adj","запутанный",["unclear","difficult","understand","puzzled"]],["achieve","verb","достигать",["goal","succeed","accomplish","reach"]],["avoid","verb","избегать",["stay away","prevent","escape","keep"]],["convince","verb","убеждать",["persuade","believe","argument","agree"]],["encourage","verb","подбадривать",["support","motivate","confidence","inspire"]],["manage","verb","справляться; управлять",["control","handle","succeed","organise"]],["recommend","verb","рекомендовать",["suggest","advise","propose","opinion"]],["require","verb","требовать",["need","demand","necessary","must"]],["apologise","verb","извиняться",["sorry","forgive","mistake","regret"]],["complain","verb","жаловаться",["unhappy","problem","customer","moan"]],["realise","verb","осознавать",["understand","notice","become aware","discover"]],["nightmare","noun","кошмар",["dream","sleep","scary"]],["interview","noun","собеседование",["job","questions","candidate"]],["souvenir","noun","сувенир",["gift","trip","remember"]],["tourist","noun","турист",["visit","travel","holiday"]],["receipt","noun","чек",["shop","buy","paper"]],["charity","noun","благотворительность",["help","money","poor"]],["discount","noun","скидка",["sale","cheap","price"]],["ambulance","noun","скорая помощь",["hospital","emergency","siren"]],["earthquake","noun","землетрясение",["shake","ground","disaster"]],["gossip","noun","сплетни",["talk","people","rumour"]],["luggage","noun","багаж",["bag","airport","suitcase"]],["salary","noun","зарплата",["money","month","job"]],["argument","noun","ссора",["fight","angry","disagree"]],["tradition","noun","традиция",["custom","old","culture"]],["border","noun","граница",["country","cross","passport"]],["backpack","noun","рюкзак",["bag","school","carry"]],["elevator","noun","лифт",["floor","building","stairs"]],["fireworks","noun","фейерверк",["night","colourful","explode"]],["invent","verb","изобретать",["new","create","machine"]],["recycle","verb","перерабатывать",["waste","plastic","reuse"]],["persuade","verb","убеждать",["convince","agree","try"]],["trust","verb","доверять",["believe","friend","honest"]],["rumour","noun","слух",["hear","true","gossip"]],["jealous","adj","завидующий",["envy","feel","want"]],["nervous","adj","нервный",["exam","worried","afraid"]],["generous","adj","щедрый",["give","kind","money"]],["embarrassed","adj","смущённый",["shy","red","face"]],["guilty","adj","виноватый",["crime","fault","feel"]],["awful","adj","ужасный",["bad","terrible","very"]],["postpone","verb","отложить",["later","delay","meeting"]],["career","noun","карьера",["job","profession","success"]],["experience","noun","опыт",["learn","skills","past"]],["employee","noun","сотрудник",["boss","company","worker"]],["employer","noun","работодатель",["hire","company","boss"]],["resume","noun","резюме",["CV","job","experience"]],["contract","noun","контракт",["sign","work","agreement"]],["meeting","noun","совещание",["office","discuss","team"]],["presentation","noun","презентация",["slides","speak","audience"]],["project","noun","проект",["plan","work","team"]],["budget","noun","бюджет",["money","plan","spend"]],["profit","noun","прибыль",["money","business","earn"]],["brand","noun","бренд",["logo","product","company"]],["fashion","noun","мода",["clothes","style","trend"]],["style","noun","стиль",["fashion","way","design"]],["trend","noun","тенденция",["popular","fashion","new"]],["celebrity","noun","знаменитость",["famous","star","fans"]],["audience","noun","публика",["watch","theatre","listen"]],["review","noun","отзыв",["opinion","rating","film"]],["headline","noun","заголовок",["newspaper","news","top"]],["journalist","noun","журналист",["news","reporter","write"]],["website","noun","сайт",["internet","page","online"]],["password","noun","пароль",["secret","login","computer"]],["download","verb","скачивать",["internet","file","computer"]],["upload","verb","загружать",["internet","file","send"]],["screen","noun","экран",["phone","computer","watch"]],["battery","noun","батарея",["charge","phone","power"]],["charger","noun","зарядка",["battery","phone","plug"]],["keyboard","noun","клавиатура",["computer","type","keys"]],["signal","noun","сигнал",["phone","wifi","weak"]],["online","adj","онлайн",["internet","connected","web"]],["social","adj","общественный",["media","people","friends"]],["pollution","noun","загрязнение",["air","dirty","environment"]],["climate","noun","климат",["weather","change","warm"]],["flood","noun","наводнение",["water","river","disaster"]],["drought","noun","засуха",["dry","rain","water"]],["storm","noun","буря",["wind","thunder","rain"]],["disaster","noun","катастрофа",["terrible","flood","damage"]],["rescue","verb","спасать",["save","help","danger"]],["damage","noun","ущерб",["break","harm","destroy"]],["wildlife","noun","дикая природа",["animals","nature","forest"]],["species","noun","вид",["animals","plants","kind"]],["endangered","adj","исчезающий",["rare","animals","extinct"]],["culture","noun","культура",["art","customs","society"]],["custom","noun","обычай",["tradition","habit","country"]],["ceremony","noun","церемония",["wedding","formal","event"]],["belief","noun","убеждение",["think","religion","trust"]],["religion","noun","религия",["god","church","belief"]],["government","noun","правительство",["country","rules","politicians"]],["election","noun","выборы",["vote","president","choose"]],["vote","verb","голосовать",["election","choose","ballot"]],["law","noun","закон",["police","rules","court"]],["crime","noun","преступление",["police","illegal","steal"]],["thief","noun","вор",["steal","police","rob"]],["prison","noun","тюрьма",["crime","jail","locked"]],["court","noun","суд",["judge","law","trial"]],["judge","noun","судья",["court","law","decide"]],["fine","noun","штраф",["pay","police","money"]],["society","noun","общество",["people","community","together"]],["community","noun","сообщество",["people","local","together"]],["citizen","noun","гражданин",["country","live","rights"]],["immigrant","noun","иммигрант",["move","country","foreign"]],["foreigner","noun","иностранец",["country","abroad","visitor"]],["customs","noun","таможня",["airport","border","check"]],["currency","noun","валюта",["money","country","exchange"]],["exchange","verb","обменивать",["swap","money","trade"]],["tip","noun","чаевые",["waiter","extra","restaurant"]],["bill","noun","счёт",["restaurant","pay","total"]],["refund","noun","возврат денег",["money","return","shop"]],["guarantee","noun","гарантия",["warranty","promise","product"]],["complaint","noun","жалоба",["unhappy","problem","manager"]],["delay","noun","задержка",["late","flight","wait"]],["cancel","verb","отменять",["stop","flight","booking"]],["reserve","verb","резервировать",["book","table","seat"]],["check in","verb","регистрироваться",["hotel","airport","arrive"]],["sightseeing","noun","осмотр достопримечательностей",["tourist","city","tour"]],["destination","noun","пункт назначения",["travel","arrive","place"]],["adventure","noun","приключение",["exciting","journey","danger"]],["view","noun","вид",["window","see","mountain"]],["scenery","noun","пейзаж",["nature","beautiful","view"]],["cliff","noun","утёс",["edge","sea","rock"]],["cave","noun","пещера",["dark","rock","bat"]],["desert","noun","пустыня",["sand","hot","camel"]],["jungle","noun","джунгли",["trees","tropical","wild"]],["volcano","noun","вулкан",["lava","mountain","erupt"]],["planet","noun","планета",["Earth","space","orbit"]],["space","noun","космос",["stars","planets","astronaut"]],["astronaut","noun","астронавт",["space","rocket","moon"]],["scientist","noun","учёный",["research","lab","experiment"]],["experiment","noun","эксперимент",["science","test","lab"]],["discovery","noun","открытие",["find","science","new"]],["research","noun","исследование",["study","science","find"]],["invention","noun","изобретение",["new","create","machine"]],["technology","noun","технология",["computers","modern","machines"]],["robot","noun","робот",["machine","metal","work"]],["vaccine","noun","вакцина",["injection","disease","protect"]],["surgery","noun","операция",["doctor","hospital","cut"]],["symptom","noun","симптом",["illness","doctor","sign"]],["diet","noun","диета",["food","weight","healthy"]],["allergy","noun","аллергия",["sneeze","reaction","pollen"]],["stress","noun","стресс",["worry","pressure","tired"]],["confident","adj","уверенный",["sure","believe","brave"]],["brave","adj","храбрый",["fear","hero","courage"]],["honest","adj","честный",["truth","lie","trust"]],["lonely","adj","одинокий",["alone","friends","sad"]],["curious","adj","любопытный",["ask","want","know"]],["ashamed","adj","пристыженный",["guilty","embarrassed","feel"]],["upset","adj","расстроенный",["sad","unhappy","cry"]],["relaxed","adj","расслабленный",["calm","rest","stress"]],["suspicious","adj","подозрительный",["doubt","trust","strange"]],["creative","adj","творческий",["art","ideas","new"]],["independent","adj","независимый",["alone","free","own"]],["strict","adj","строгий",["rules","teacher","parents"]],["stubborn","adj","упрямый",["change","mind","refuse"]],["selfish","adj","эгоистичный",["only","me","share"]],["crazy","adj","сумасшедший",["mad","wild","strange"]],["huge","adj","огромный",["big","giant","size"]],["tiny","adj","крошечный",["small","little","size"]],["wealthy","adj","состоятельный",["rich","money","lots"]],["broken","adj","сломанный",["fix","damaged","not working"]],["ancient","adj","древний",["old","history","Rome"]],["modern","adj","современный",["new","today","style"]],["spare","adj","запасной",["extra","tyre","time"]],["remind","verb","напоминать",["forget","memory","tell"]],["warn","verb","предупреждать",["danger","tell","careful"]],["suggest","verb","предлагать",["idea","propose","advice"]],["advise","verb","советовать",["tip","help","suggest"]],["admit","verb","признавать",["truth","confess","wrong"]],["deny","verb","отрицать",["no","refuse","admit"]],["promise","verb","обещать",["swear","keep","word"]],["refuse","verb","отказываться",["no","say","accept"]],["accept","verb","принимать",["take","yes","agree"]]],
+B2: [["perspective","noun","точка зрения",["viewpoint","opinion","angle","outlook"]],["sustainability","noun","устойчивое развитие",["environment","future","resources","planet"]],["assumption","noun","предположение",["suppose","believe","fact","presume"]],["controversy","noun","спор; разногласие",["argument","debate","disagreement","issue"]],["breakthrough","noun","прорыв",["discovery","progress","major","innovation"]],["shortcoming","noun","недостаток",["weakness","disadvantage","flaw","limitation"]],["integrity","noun","честность; принципиальность",["honesty","moral","principles","trust"]],["incentive","noun","стимул",["motivation","reward","encourage","reason"]],["implication","noun","последствие; подтекст",["effect","consequence","suggest","meaning"]],["priority","noun","приоритет",["important","first","urgent","focus"]],["bias","noun","предвзятость",["prejudice","unfair","opinion","favour"]],["consensus","noun","консенсус",["agreement","majority","opinion","together"]],["constraint","noun","ограничение",["limit","restriction","boundary","prevent"]],["discrepancy","noun","расхождение",["difference","inconsistency","mismatch","gap"]],["endeavour","noun","стремление; попытка",["effort","attempt","try","project"]],["feasibility","noun","осуществимость",["possible","practical","realistic","achieve"]],["infrastructure","noun","инфраструктура",["roads","systems","buildings","services"]],["proportion","noun","пропорция; доля",["ratio","amount","part","percentage"]],["resilience","noun","устойчивость; способность восстанавливаться",["recover","difficulty","strength","adapt"]],["scrutiny","noun","тщательная проверка",["examine","inspect","close","attention"]],["ambiguous","adj","двусмысленный",["unclear","meaning","double","interpret"]],["compelling","adj","убедительный",["convincing","persuasive","powerful","argument"]],["comprehensive","adj","всесторонний",["detailed","thorough","all"]],["inevitable","adj","неизбежный",["certain","unavoidable","happen","prevent"]],["substantial","adj","значительный",["significant","large","considerable","amount"]],["tentative","adj","предварительный; неуверенный",["uncertain","provisional","hesitant","temporary"]],["transparent","adj","прозрачный; открытый",["clear","open","glass","honest"]],["vulnerable","adj","уязвимый",["weak","exposed","risk","attack"]],["reluctant","adj","неохотный",["unwilling","hesitant","refuse","eager"]],["plausible","adj","правдоподобный",["believable","reasonable","likely","convincing"]],["allocate","verb","распределять",["assign","distribute","resources","give"]],["anticipate","verb","предвидеть; ожидать",["expect","predict","prepare","foresee"]],["articulate","verb","чётко формулировать",["express","clearly","words","communicate"]],["compensate","verb","компенсировать",["pay","make up","loss","reward"]],["deteriorate","verb","ухудшаться",["worse","decline","condition","quality"]],["differentiate","verb","различать",["distinguish","separate","compare","identify"]],["facilitate","verb","способствовать; облегчать",["make easier","help","enable","process"]],["hinder","verb","препятствовать",["obstruct","prevent","slow","progress"]],["mitigate","verb","смягчать",["reduce","lessen","impact","severity"]],["undermine","verb","подрывать",["weaken","damage","confidence","support"]],["procrastinate","verb","прокрастинировать",["delay","later","lazy"]],["nostalgia","noun","ностальгия",["past","miss","memories"]],["bargain","noun","выгодная сделка",["cheap","price","sale"]],["sarcasm","noun","сарказм",["irony","joke","mean"]],["stereotype","noun","стереотип",["group","idea","people"]],["unemployment","noun","безработица",["job","work","without"]],["resign","verb","уволиться",["job","quit","boss"]],["negotiate","verb","вести переговоры",["deal","discuss","agree"]],["reputation","noun","репутация",["opinion","famous","known"]],["generation","noun","поколение",["age","parents","young"]],["awareness","noun","осведомлённость",["know","realise","attention"]],["loophole","noun","лазейка",["law","rule","escape"]],["scholarship","noun","стипендия",["university","money","study"]],["bankrupt","adj","обанкротившийся",["money","company","debt"]],["sustainable","adj","устойчивый",["environment","long","green"]],["controversial","adj","спорный",["argue","opinion","debate"]],["hesitate","verb","колебаться",["pause","unsure","doubt"]],["overwhelm","verb","переполнять",["too","much","stress"]],["thrilled","adj","в восторге",["happy","excited","very"]],["sceptical","adj","скептичный",["doubt","believe","trust"]],["spontaneous","adj","спонтанный",["plan","sudden","natural"]],["envy","noun","зависть",["jealous","want","have"]],["conscience","noun","совесть",["guilty","moral","right"]],["burnout","noun","выгорание",["work","tired","stress"]],["commute","verb","ездить на работу",["daily","travel","office"]],["inherit","verb","унаследовать",["money","die","family"]],["witness","noun","свидетель",["see","crime","court"]],["leak","verb","протекать",["water","pipe","drip"]],["deserve","verb","заслуживать",["earn","right","worth"]],["coincidence","noun","совпадение",["chance","luck","happen"]],["compromise","noun","компромисс",["agree","both","middle"]],["prejudice","noun","предубеждение",["unfair","opinion","judge"]],["slogan","noun","слоган",["advert","short","brand"]],["migrate","verb","мигрировать",["move","country","birds"]],["accomplish","verb","совершать",["achieve","finish","goal"]],["acknowledge","verb","признавать",["accept","admit","notice"]],["adapt","verb","приспосабливаться",["change","adjust","new"]],["advocate","verb","выступать за",["support","cause","speak"]],["alliance","noun","союз",["countries","together","partners"]],["anxiety","noun","тревога",["worry","nervous","fear"]],["arrogant","adj","высокомерный",["proud","rude","superior"]],["assume","verb","предполагать",["think","guess","believe"]],["authentic","adj","подлинный",["real","genuine","fake"]],["blame","verb","обвинять",["fault","guilty","accuse"]],["boast","verb","хвастаться",["proud","show","brag"]],["bribe","noun","взятка",["money","corrupt","illegal"]],["campaign","noun","кампания",["election","advert","political"]],["casualty","noun","жертва",["accident","war","injured"]],["cautious","adj","осторожный",["careful","risk","slow"]],["censorship","noun","цензура",["ban","media","control"]],["clarify","verb","уточнять",["explain","clear","confuse"]],["collapse","verb","рушиться",["fall","building","fail"]],["commitment","noun","приверженность",["promise","dedicated","duty"]],["conflict","noun","конфликт",["fight","war","disagree"]],["consume","verb","потреблять",["use","eat","buy"]],["contradict","verb","противоречить",["disagree","say","opposite"]],["cooperate","verb","сотрудничать",["together","work","team"]],["corrupt","adj","коррумпированный",["bribe","dishonest","politician"]],["criticise","verb","критиковать",["negative","say","judge"]],["cynical","adj","циничный",["doubt","negative","trust"]],["debate","noun","дебаты",["argue","discuss","opinion"]],["decline","verb","снижаться",["fall","drop","reduce"]],["dedicated","adj","преданный",["loyal","work","hard"]],["demand","noun","спрос",["supply","need","market"]],["deprive","verb","лишать",["take","away","without"]],["dilemma","noun","дилемма",["choice","difficult","two"]],["discriminate","verb","дискриминировать",["unfair","race","treat"]],["dismiss","verb","увольнять",["fire","job","boss"]],["diverse","adj","разнообразный",["different","variety","mix"]],["dominate","verb","доминировать",["control","power","rule"]],["drawback","noun","недостаток",["advantage","problem","negative"]],["efficient","adj","эффективный",["fast","work","waste"]],["eliminate","verb","устранять",["remove","get rid","end"]],["emphasise","verb","подчёркивать",["stress","important","show"]],["enthusiasm","noun","энтузиазм",["excited","energy","keen"]],["exaggerate","verb","преувеличивать",["more","big","story"]],["exhausted","adj","измотанный",["tired","energy","sleep"]],["exploit","verb","эксплуатировать",["use","unfair","take"]],["fake","adj","поддельный",["real","copy","false"]],["fierce","adj","свирепый",["angry","wild","strong"]],["flexible","adj","гибкий",["bend","change","adapt"]],["frustrated","adj","раздражённый",["angry","stuck","annoyed"]],["genuine","adj","настоящий",["real","true","fake"]],["harassment","noun","домогательство",["bother","unwanted","abuse"]],["heritage","noun","наследие",["culture","history","past"]],["hypocrite","noun","лицемер",["say","do","pretend"]],["impulse","noun","порыв",["sudden","urge","act"]],["independence","noun","независимость",["free","country","own"]],["influence","verb","влиять",["affect","change","power"]],["innocent","adj","невиновный",["guilty","crime","clean"]],["insult","verb","оскорблять",["rude","offend","words"]],["intimidate","verb","запугивать",["scare","frighten","threat"]],["irritate","verb","раздражать",["annoy","bother","anger"]],["isolation","noun","изоляция",["alone","separate","lonely"]],["justify","verb","оправдывать",["reason","explain","excuse"]],["lenient","adj","снисходительный",["strict","soft","punishment"]],["mediocre","adj","посредственный",["average","ordinary","not"]],["mandatory","adj","обязательный",["must","rule","required"]],["moral","adj","нравственный",["right","wrong","ethics"]],["obstacle","noun","препятствие",["block","problem","overcome"]],["obsessed","adj","одержимый",["think","always","crazy"]],["outcome","noun","исход",["result","end","effect"]],["overcome","verb","преодолевать",["defeat","problem","beat"]],["pessimistic","adj","пессимистичный",["negative","hope","bad"]],["persistent","adj","настойчивый",["keep","trying","stubborn"]],["pretend","verb","притворяться",["fake","act","play"]],["profound","adj","глубокий",["deep","serious","meaning"]],["reckless","adj","безрассудный",["danger","careless","fast"]],["regret","verb","сожалеть",["sorry","wish","past"]],["reinforce","verb","укреплять",["strengthen","support","more"]],["resent","verb","негодовать",["angry","unfair","bitter"]],["resilient","adj","стойкий",["recover","strong","tough"]],["restrict","verb","ограничивать",["limit","rule","control"]],["ruthless","adj","безжалостный",["cruel","no","mercy"]],["scarce","adj","дефицитный",["rare","few","little"]],["shortage","noun","нехватка",["lack","not enough","food"]],["subtle","adj","тонкий",["delicate","slight","obvious"]],["supervise","verb","надзирать",["watch","boss","manage"]],["suppress","verb","подавлять",["stop","hide","control"]],["sympathy","noun","сочувствие",["feel","pity","sorry"]],["tension","noun","напряжение",["stress","tight","nervous"]],["thrive","verb","процветать",["grow","succeed","healthy"]],["tolerate","verb","терпеть",["accept","bear","allow"]],["vague","adj","расплывчатый",["unclear","not","sure"]],["vanish","verb","исчезать",["disappear","gone","magic"]],["vivid","adj","яркий",["bright","clear","colour"]],["withdraw","verb","отзывать",["take","back","remove"]]]
+};
+for(const k in BANK)BANK[k]=BANK[k].map(x=>({word:x[0],pos:x[1],ru:x[2],taboo:x[3]}));
+const FSR={
+A1:[
+["Name 3 things you put in a fridge","Назовите 3 вещи, которые кладут в холодильник","milk (молоко), cheese (сыр), eggs (яйца), butter (масло), juice (сок)"],
+["Name 3 yellow foods","Назовите 3 жёлтые еды","banana (банан), lemon (лимон), corn (кукуруза), cheese (сыр)"],
+["Name 3 things you wear in winter","Назовите 3 вещи, которые носят зимой","coat (пальто), hat (шапка), scarf (шарф), gloves (перчатки), boots (ботинки)"],
+["Name 3 animals that can swim","Назовите 3 животных, которые умеют плавать","fish (рыба), duck (утка), dog (собака), dolphin (дельфин), frog (лягушка)"],
+["Name 3 things in a bathroom","Назовите 3 вещи в ванной комнате","soap (мыло), towel (полотенце), shower (душ), toothbrush (зубная щётка)"],
+["Name 3 fruits","Назовите 3 фрукта","apple (яблоко), banana (банан), orange (апельсин), pear (груша), grapes (виноград)"],
+["Name 3 vegetables","Назовите 3 овоща","carrot (морковь), potato (картошка), onion (лук), tomato (помидор), cucumber (огурец)"],
+["Name 3 colours","Назовите 3 цвета","red (красный), blue (синий), green (зелёный), black (чёрный), white (белый)"],
+["Name 3 things in a classroom","Назовите 3 вещи в классе","desk (парта), board (доска), chair (стул), book (книга), pen (ручка)"],
+["Name 3 pets","Назовите 3 домашних животных","dog (собака), cat (кошка), fish (рыбка), rabbit (кролик), hamster (хомяк)"],
+["Name 3 farm animals","Назовите 3 животных на ферме","cow (корова), horse (лошадь), pig (свинья), sheep (овца), chicken (курица)"],
+["Name 3 drinks","Назовите 3 напитка","water (вода), tea (чай), milk (молоко), juice (сок), coffee (кофе)"],
+["Name 3 things you eat for breakfast","Назовите 3 вещи, которые едят на завтрак","bread (хлеб), egg (яйцо), cereal (хлопья), toast (тост), porridge (каша)"],
+["Name 3 parts of the body","Назовите 3 части тела","head (голова), hand (рука), leg (нога), eye (глаз), nose (нос)"],
+["Name 3 family members","Назовите 3 членов семьи","mother (мама), father (папа), sister (сестра), brother (брат), grandmother (бабушка)"],
+["Name 3 things in a kitchen","Назовите 3 вещи на кухне","fridge (холодильник), table (стол), knife (нож), plate (тарелка), spoon (ложка)"],
+["Name 3 things in a bedroom","Назовите 3 вещи в спальне","bed (кровать), pillow (подушка), lamp (лампа), wardrobe (шкаф), blanket (одеяло)"],
+["Name 3 things in a living room","Назовите 3 вещи в гостиной","sofa (диван), TV (телевизор), carpet (ковёр), table (стол), lamp (лампа)"],
+["Name 3 things you wear in summer","Назовите 3 вещи, которые носят летом","T-shirt (футболка), shorts (шорты), sandals (сандалии), sunglasses (солнечные очки), dress (платье)"],
+["Name 3 things you can read","Назовите 3 вещи, которые можно читать","book (книга), newspaper (газета), magazine (журнал), letter (письмо), menu (меню)"],
+["Name 3 red things","Назовите 3 красные вещи","tomato (помидор), apple (яблоко), strawberry (клубника), fire truck (пожарная машина), rose (роза)"],
+["Name 3 green things","Назовите 3 зелёные вещи","grass (трава), tree (дерево), frog (лягушка), leaf (лист), cucumber (огурец)"],
+["Name 3 white things","Назовите 3 белые вещи","snow (снег), milk (молоко), sugar (сахар), cloud (облако), egg (яйцо)"],
+["Name 3 things that can fly","Назовите 3 вещи, которые умеют летать","bird (птица), plane (самолёт), bee (пчела), butterfly (бабочка), kite (воздушный змей)"],
+["Name 3 things with wheels","Назовите 3 вещи с колёсами","car (машина), bike (велосипед), bus (автобус), train (поезд), skateboard (скейтборд)"],
+["Name 3 sports","Назовите 3 вида спорта","football (футбол), tennis (теннис), swimming (плавание), basketball (баскетбол), running (бег)"],
+["Name 3 months of the year","Назовите 3 месяца года","January (январь), May (май), July (июль), October (октябрь), December (декабрь)"],
+["Name 3 days of the week","Назовите 3 дня недели","Monday (понедельник), Friday (пятница), Sunday (воскресенье), Wednesday (среда)"],
+["Name 3 school subjects","Назовите 3 школьных предмета","maths (математика), English (английский), history (история), art (рисование), music (музыка)"],
+["Name 3 things you do in the morning","Назовите 3 вещи, которые вы делаете утром","wake up (просыпаться), wash (умываться), eat breakfast (завтракать), brush teeth (чистить зубы)"],
+["Name 3 things in a school bag","Назовите 3 вещи в школьной сумке","book (книга), pen (ручка), pencil (карандаш), notebook (тетрадь), ruler (линейка)"],
+["Name 3 hot drinks","Назовите 3 горячих напитка","tea (чай), coffee (кофе), hot chocolate (горячий шоколад), hot milk (горячее молоко)"],
+["Name 3 sweet things","Назовите 3 сладкие вещи","cake (торт), chocolate (шоколад), ice cream (мороженое), candy (конфеты), honey (мёд)"],
+["Name 3 things you can see in a park","Назовите 3 вещи, которые можно увидеть в парке","tree (дерево), bench (скамейка), flower (цветок), dog (собака), lake (озеро)"],
+["Name 3 jobs","Назовите 3 профессии","teacher (учитель), doctor (врач), driver (водитель), cook (повар), nurse (медсестра)"],
+["Name 3 things you do on the weekend","Назовите 3 вещи, которые вы делаете в выходные","sleep (спать), watch TV (смотреть ТВ), play (играть), walk (гулять), visit friends (навещать друзей)"],
+["Name 3 wild animals","Назовите 3 диких животных","lion (лев), tiger (тигр), bear (медведь), wolf (волк), elephant (слон)"],
+["Name 3 things you can see in the sky","Назовите 3 вещи, которые можно увидеть в небе","sun (солнце), moon (луна), star (звезда), cloud (облако), bird (птица)"],
+["Name 3 things you can hold in your hand","Назовите 3 вещи, которые можно держать в руке","phone (телефон), pen (ручка), cup (чашка), key (ключ), ball (мяч)"],
+["Name 3 round things","Назовите 3 круглые вещи","ball (мяч), orange (апельсин), moon (луна), clock (часы), plate (тарелка)"],
+["Name 3 things you can find in a garden","Назовите 3 вещи, которые есть в саду","flower (цветок), tree (дерево), grass (трава), bird (птица), bench (скамейка)"],
+["Name 3 places in a town","Назовите 3 места в городе","shop (магазин), school (школа), park (парк), hospital (больница), station (вокзал)"],
+["Name 3 things you do with your hands","Назовите 3 вещи, которые делают руками","write (писать), clap (хлопать), cook (готовить), draw (рисовать), wave (махать)"],
+["Name 3 types of weather","Назовите 3 типа погоды","sunny (солнечно), rainy (дождливо), windy (ветрено), cloudy (облачно), snowy (снежно)"],
+["Name 3 things you eat with a spoon","Назовите 3 вещи, которые едят ложкой","soup (суп), ice cream (мороженое), cereal (хлопья), yoghurt (йогурт), porridge (каша)"],
+["Name 3 cold things","Назовите 3 холодные вещи","ice (лёд), snow (снег), ice cream (мороженое), fridge (холодильник), winter (зима)"],
+["Name 3 big animals","Назовите 3 больших животных","elephant (слон), whale (кит), horse (лошадь), bear (медведь), giraffe (жираф)"],
+["Name 3 numbers bigger than ten","Назовите 3 числа больше десяти","eleven (11), twenty (20), fifty (50), a hundred (100), a thousand (1000)"],
+["Name 3 things you use to write or draw","Назовите 3 вещи, чтобы писать или рисовать","pen (ручка), pencil (карандаш), marker (маркер), chalk (мел), crayon (восковой мелок)"],
+["Name 3 things you wear on your feet","Назовите 3 вещи, которые носят на ногах","shoes (туфли), socks (носки), boots (ботинки), sandals (сандалии), slippers (тапочки)"],
+["Name 3 things on a pizza","Назовите 3 вещи на пицце","cheese (сыр), tomato (помидор), mushrooms (грибы), ham (ветчина), onion (лук)"],
+["Name 3 places in a house","Назовите 3 места в доме","kitchen (кухня), bedroom (спальня), bathroom (ванная), garden (сад), garage (гараж)"]
+],
+A2:[
+["Name 3 things you take to the beach","Назовите 3 вещи, которые берут на пляж","towel (полотенце), sunglasses (очки), sun cream (крем от загара), umbrella (зонт), swimsuit (купальник)"],
+["Name 3 things you need at the airport","Назовите 3 вещи, которые нужны в аэропорту","passport (паспорт), ticket (билет), suitcase (чемодан), boarding pass (посадочный талон)"],
+["Name 3 things you can do at the beach","Назовите 3 вещи, которые можно делать на пляже","swim (плавать), sunbathe (загорать), play volleyball (играть в волейбол), build a sandcastle (строить замок из песка)"],
+["Name 3 places where you can buy food","Назовите 3 места, где можно купить еду","supermarket (супермаркет), market (рынок), bakery (пекарня), restaurant (ресторан), cafe (кафе)"],
+["Name 3 things you do when you are sick","Назовите 3 вещи, которые вы делаете, когда болеете","stay in bed (лежать в постели), take medicine (принимать лекарство), see a doctor (идти к врачу), drink tea (пить чай)"],
+["Name 3 hobbies","Назовите 3 хобби","reading (чтение), painting (рисование), cooking (готовка), photography (фотография), dancing (танцы)"],
+["Name 3 kinds of transport","Назовите 3 вида транспорта","bus (автобус), train (поезд), plane (самолёт), taxi (такси), subway (метро), ferry (паром)"],
+["Name 3 things you can see in a hospital","Назовите 3 вещи, которые можно увидеть в больнице","doctor (врач), nurse (медсестра), bed (кровать), ambulance (скорая), medicine (лекарство)"],
+["Name 3 things you do in a restaurant","Назовите 3 вещи, которые делают в ресторане","order food (заказывать еду), read the menu (читать меню), pay the bill (платить по счёту), leave a tip (оставлять чаевые)"],
+["Name 3 things you can buy in a supermarket","Назовите 3 вещи, которые можно купить в супермаркете","bread (хлеб), milk (молоко), shampoo (шампунь), fruit (фрукты), rice (рис)"],
+["Name 3 things you do before bed","Назовите 3 вещи, которые вы делаете перед сном","brush teeth (чистить зубы), take a shower (принимать душ), read a book (читать книгу), set an alarm (ставить будильник)"],
+["Name 3 countries in Europe","Назовите 3 страны Европы","France (Франция), Italy (Италия), Spain (Испания), Germany (Германия), Poland (Польша)"],
+["Name 3 expensive things","Назовите 3 дорогие вещи","car (машина), house (дом), gold ring (золотое кольцо), yacht (яхта), laptop (ноутбук)"],
+["Name 3 things people do at a party","Назовите 3 вещи, которые люди делают на вечеринке","dance (танцевать), talk (разговаривать), eat cake (есть торт), play games (играть в игры), sing (петь)"],
+["Name 3 things you can do on a computer","Назовите 3 вещи, которые можно делать на компьютере","write emails (писать письма), play games (играть), watch videos (смотреть видео), study (учиться), chat (общаться)"],
+["Name 3 things you need for a picnic","Назовите 3 вещи, которые нужны для пикника","blanket (плед), sandwiches (бутерброды), juice (сок), basket (корзина), fruit (фрукты)"],
+["Name 3 things you can do in a bank","Назовите 3 вещи, которые можно сделать в банке","pay money (платить деньги), open an account (открыть счёт), get cash (снять наличные), change money (обменять валюту)"],
+["Name 3 things you can see in a big city","Назовите 3 вещи, которые можно увидеть в большом городе","skyscraper (небоскрёб), traffic (пробки), shops (магазины), bridge (мост), crowds (толпы)"],
+["Name 3 things you can see in the mountains","Назовите 3 вещи, которые можно увидеть в горах","snow (снег), rocks (камни), trees (деревья), river (река), eagle (орёл)"],
+["Name 3 jobs where people wear a uniform","Назовите 3 профессии, где носят форму","police officer (полицейский), nurse (медсестра), pilot (пилот), soldier (солдат), firefighter (пожарный)"],
+["Name 3 things you take with you when it rains","Назовите 3 вещи, которые берут с собой в дождь","umbrella (зонт), raincoat (плащ), boots (сапоги), hood (капюшон)"],
+["Name 3 things you do in a library","Назовите 3 вещи, которые делают в библиотеке","read (читать), borrow books (брать книги), study (учиться), be quiet (молчать), return books (возвращать книги)"],
+["Name 3 kinds of shops","Назовите 3 вида магазинов","bakery (пекарня), pharmacy (аптека), bookshop (книжный), shoe shop (обувной), butcher (мясной)"],
+["Name 3 things you can cook","Назовите 3 вещи, которые можно приготовить","soup (суп), pasta (паста), omelette (омлет), pizza (пицца), rice (рис), salad (салат)"],
+["Name 3 musical instruments","Назовите 3 музыкальных инструмента","guitar (гитара), piano (пианино), drums (барабаны), violin (скрипка), flute (флейта)"],
+["Name 3 things that make you happy","Назовите 3 вещи, которые делают вас счастливым","friends (друзья), music (музыка), holidays (отпуск), pizza (пицца), sunshine (солнце)"],
+["Name 3 things you do at work in an office","Назовите 3 вещи, которые делают на работе в офисе","write emails (писать письма), have meetings (проводить встречи), use a computer (работать за компьютером), make phone calls (звонить)"],
+["Name 3 things you can buy in a pharmacy","Назовите 3 вещи, которые можно купить в аптеке","medicine (лекарство), plasters (пластыри), vitamins (витамины), cream (крем), tablets (таблетки)"],
+["Name 3 things you do on a train","Назовите 3 вещи, которые делают в поезде","read (читать), sleep (спать), look out of the window (смотреть в окно), listen to music (слушать музыку), show a ticket (показывать билет)"],
+["Name 3 things you can find in a hotel room","Назовите 3 вещи, которые есть в гостиничном номере","bed (кровать), towel (полотенце), TV (телевизор), key card (ключ-карта), minibar (мини-бар)"],
+["Name 3 dangerous things","Назовите 3 опасные вещи","fire (огонь), knife (нож), snake (змея), fast car (быстрая машина), electricity (электричество)"],
+["Name 3 things you keep in a wallet","Назовите 3 вещи, которые хранят в кошельке","money (деньги), bank card (банковская карта), ID card (удостоверение), photo (фото), receipt (чек)"],
+["Name 3 things you do at university","Назовите 3 вещи, которые делают в университете","attend lectures (ходить на лекции), take exams (сдавать экзамены), write essays (писать эссе), meet friends (встречать друзей)"],
+["Name 3 things you do on Sunday","Назовите 3 вещи, которые вы делаете в воскресенье","relax (отдыхать), visit family (навещать семью), cook (готовить), go for a walk (гулять), clean (убираться)"],
+["Name 3 types of films","Назовите 3 жанра фильмов","comedy (комедия), horror (ужасы), action (боевик), cartoon (мультфильм), romance (мелодрама)"],
+["Name 3 things you can recycle","Назовите 3 вещи, которые можно переработать","paper (бумага), plastic bottles (пластиковые бутылки), glass (стекло), cans (банки), cardboard (картон)"],
+["Name 3 things you do when you meet a new person","Назовите 3 вещи, которые вы делаете при знакомстве","say hello (здороваться), shake hands (пожать руку), smile (улыбаться), ask a name (спросить имя), say nice to meet you (сказать приятно познакомиться)"],
+["Name 3 ingredients for a salad","Назовите 3 ингредиента салата","tomato (помидор), cucumber (огурец), lettuce (салат-латук), onion (лук), olives (оливки)"],
+["Name 3 things you can do with a phone","Назовите 3 вещи, которые можно делать с телефоном","call (звонить), take photos (фотографировать), send messages (писать сообщения), listen to music (слушать музыку), use a map (смотреть карту)"],
+["Name 3 spicy or hot foods","Назовите 3 острые блюда или еды","chilli (перец чили), curry (карри), hot sauce (острый соус), pepper (перец), wasabi (васаби)"],
+["Name 3 things in a car","Назовите 3 вещи в машине","steering wheel (руль), seat belt (ремень), mirror (зеркало), radio (радио), seat (сиденье)"],
+["Name 3 things made of plastic","Назовите 3 вещи из пластика","bottle (бутылка), toy (игрушка), bag (пакет), phone case (чехол), comb (расчёска)"],
+["Name 3 things you do in the evening","Назовите 3 вещи, которые вы делаете вечером","have dinner (ужинать), watch TV (смотреть ТВ), do homework (делать уроки), talk to family (говорить с семьёй), relax (отдыхать)"],
+["Name 3 things you do to stay healthy","Назовите 3 вещи, чтобы оставаться здоровым","eat fruit (есть фрукты), do sport (заниматься спортом), sleep well (хорошо спать), drink water (пить воду), walk (гулять)"],
+["Name 3 famous cities","Назовите 3 известных города","Paris (Париж), London (Лондон), Rome (Рим), New York (Нью-Йорк), Tokyo (Токио)"],
+["Name 3 animals you can see at the zoo","Назовите 3 животных, которых можно увидеть в зоопарке","lion (лев), monkey (обезьяна), giraffe (жираф), penguin (пингвин), tiger (тигр)"],
+["Name 3 holidays or festivals","Назовите 3 праздника или фестиваля","New Year (Новый год), Christmas (Рождество), birthday (день рождения), Easter (Пасха), Halloween (Хэллоуин)"],
+["Name 3 things you do in the kitchen","Назовите 3 вещи, которые делают на кухне","cook (готовить), wash dishes (мыть посуду), cut vegetables (резать овощи), bake (печь), make tea (делать чай)"],
+["Name 3 things you wear for sport","Назовите 3 вещи, которые надевают для спорта","trainers (кроссовки), shorts (шорты), T-shirt (футболка), tracksuit (спортивный костюм), cap (кепка)"],
+["Name 3 things you do outside in your free time","Назовите 3 вещи, которые вы делаете на улице в свободное время","ride a bike (кататься на велосипеде), play football (играть в футбол), walk the dog (гулять с собакой), have a picnic (устроить пикник)"]
+]
+};
+const OOO={
+A1:[
+[["apple","banana","orange","carrot"],["яблоко","банан","апельсин","морковь"],"Carrot is a vegetable; the others are fruits."],
+[["dog","cat","horse","table"],["собака","кошка","лошадь","стол"],"Table is a thing; the others are animals."],
+[["red","blue","green","chair"],["красный","синий","зелёный","стул"],"Chair is a thing; the others are colours."],
+[["mother","father","sister","pencil"],["мама","папа","сестра","карандаш"],"Pencil is a thing; the others are family members."],
+[["milk","water","juice","bread"],["молоко","вода","сок","хлеб"],"Bread is food; the others are drinks."],
+[["bed","sofa","chair","apple"],["кровать","диван","стул","яблоко"],"Apple is food; the others are furniture."],
+[["car","bus","train","egg"],["машина","автобус","поезд","яйцо"],"Egg is food; the others are transport."],
+[["hand","foot","nose","shirt"],["рука","ступня","нос","рубашка"],"Shirt is clothes; the others are parts of the body."],
+[["hat","shoes","coat","tree"],["шляпа","обувь","пальто","дерево"],"Tree is a plant; the others are clothes."],
+[["sun","moon","star","dog"],["солнце","луна","звезда","собака"],"Dog is an animal; the others are in the sky."],
+[["run","jump","swim","happy"],["бегать","прыгать","плавать","счастливый"],"Happy is a feeling; the others are actions."],
+[["big","small","tall","eat"],["большой","маленький","высокий","есть"],"Eat is a verb; the others describe size."],
+[["Monday","Friday","Sunday","March"],["понедельник","пятница","воскресенье","март"],"March is a month; the others are days of the week."],
+[["one","two","three","blue"],["один","два","три","синий"],"Blue is a colour; the others are numbers."],
+[["teacher","doctor","driver","cow"],["учитель","врач","водитель","корова"],"Cow is an animal; the others are people with jobs."],
+[["pen","pencil","book","fish"],["ручка","карандаш","книга","рыба"],"Fish is an animal; the others are school things."],
+[["rice","bread","cheese","spoon"],["рис","хлеб","сыр","ложка"],"Spoon is a tool; the others are food."],
+[["cow","pig","sheep","lion"],["корова","свинья","овца","лев"],"Lion is a wild animal; the others are farm animals."],
+[["house","school","shop","river"],["дом","школа","магазин","река"],"River is in nature; the others are buildings."],
+[["kitchen","bedroom","bathroom","garden"],["кухня","спальня","ванная","сад"],"Garden is outside; the others are rooms inside a house."],
+[["hot","cold","warm","tomato"],["горячий","холодный","тёплый","помидор"],"Tomato is a vegetable; the others describe temperature."],
+[["cup","plate","spoon","shoe"],["чашка","тарелка","ложка","туфля"],"Shoe is clothes; the others are for eating and drinking."],
+[["bird","plane","butterfly","fish"],["птица","самолёт","бабочка","рыба"],"Fish does not fly; the others can fly."],
+[["tea","coffee","milk","cake"],["чай","кофе","молоко","торт"],"Cake is food; the others are drinks."],
+[["sad","angry","happy","table"],["грустный","злой","счастливый","стол"],"Table is a thing; the others are feelings."],
+[["spring","summer","winter","Tuesday"],["весна","лето","зима","вторник"],"Tuesday is a day; the others are seasons."],
+[["eye","ear","mouth","window"],["глаз","ухо","рот","окно"],"Window is part of a house; the others are parts of the face."],
+[["snow","rain","wind","chair"],["снег","дождь","ветер","стул"],"Chair is furniture; the others are weather."],
+[["boy","girl","man","dog"],["мальчик","девочка","мужчина","собака"],"Dog is an animal; the others are people."],
+[["milk","cheese","egg","rice"],["молоко","сыр","яйцо","рис"],"Rice is a plant food; the others come from animals."],
+[["read","write","listen","table"],["читать","писать","слушать","стол"],"Table is a noun; the others are verbs."],
+[["bike","car","boat","house"],["велосипед","машина","лодка","дом"],"House does not move; the others are transport."],
+[["banana","lemon","corn","apple"],["банан","лимон","кукуруза","яблоко"],"Apple is usually red or green; the others are yellow."],
+[["sofa","bed","table","sea"],["диван","кровать","стол","море"],"Sea is in nature; the others are furniture."],
+[["pizza","soup","salad","fork"],["пицца","суп","салат","вилка"],"Fork is a tool; the others are food."],
+[["lamp","clock","key","cat"],["лампа","часы","ключ","кошка"],"Cat is alive; the others are things."],
+[["foot","leg","arm","coat"],["ступня","нога","рука","пальто"],"Coat is clothes; the others are parts of the body."],
+[["bed","sleep","pillow","football"],["кровать","спать","подушка","футбол"],"Football is a game; the others are about sleeping."],
+[["cry","laugh","smile","jump"],["плакать","смеяться","улыбаться","прыгать"],"Jump is an action of the body; the others show feelings."],
+[["old","new","young","fish"],["старый","новый","молодой","рыба"],"Fish is a noun; the others are adjectives."],
+[["tomato","potato","carrot","banana"],["помидор","картошка","морковь","банан"],"Banana is a fruit; the others are vegetables."],
+[["sing","dance","play","table"],["петь","танцевать","играть","стол"],"Table is a thing; the others are fun actions."],
+[["morning","evening","night","summer"],["утро","вечер","ночь","лето"],"Summer is a season; the others are parts of the day."],
+[["doctor","nurse","teacher","hospital"],["врач","медсестра","учитель","больница"],"Hospital is a place; the others are people."],
+[["sister","brother","friend","uncle"],["сестра","брат","друг","дядя"],"Friend is not family; the others are family."]
+],
+A2:[
+[["hospital","pharmacy","dentist","bakery"],["больница","аптека","стоматолог","пекарня"],"Bakery sells bread; the others are about health."],
+[["passport","ticket","suitcase","sandwich"],["паспорт","билет","чемодан","сэндвич"],"Sandwich is food; the others are for travel."],
+[["pilot","waiter","chef","airport"],["пилот","официант","шеф-повар","аэропорт"],"Airport is a place; the others are jobs."],
+[["guitar","piano","violin","camera"],["гитара","пианино","скрипка","фотоаппарат"],"Camera is not a musical instrument."],
+[["bridge","river","lake","sofa"],["мост","река","озеро","диван"],"Sofa is furniture; the others are outside."],
+[["tent","camping","backpack","bathtub"],["палатка","кемпинг","рюкзак","ванна"],"Bathtub is for home; the others are for camping."],
+[["Paris","London","Rome","Japan"],["Париж","Лондон","Рим","Япония"],"Japan is a country; the others are cities."],
+[["cheese","butter","yoghurt","bread"],["сыр","масло","йогурт","хлеб"],"Bread is not a milk product; the others are."],
+[["towel","soap","shampoo","pillow"],["полотенце","мыло","шампунь","подушка"],"Pillow is for the bedroom; the others are for the bathroom."],
+[["scarf","gloves","boots","sandals"],["шарф","перчатки","ботинки","сандалии"],"Sandals are for summer; the others are for winter."],
+[["angry","afraid","bored","lazy"],["злой","испуганный","скучающий","ленивый"],"Lazy describes a person's habit; the others are feelings."],
+[["borrow","lend","pay","sleep"],["брать взаймы","одалживать","платить","спать"],"Sleep is not about money; the others are."],
+[["cinema","theatre","concert","library"],["кинотеатр","театр","концерт","библиотека"],"Library is quiet; the others are shows."],
+[["wallet","pocket","purse","mirror"],["кошелёк","карман","сумочка","зеркало"],"Mirror is not for money; the others are."],
+[["doctor","lawyer","engineer","student"],["врач","юрист","инженер","студент"],"Student does not have a job; the others are jobs."],
+[["football","tennis","basketball","chess"],["футбол","теннис","баскетбол","шахматы"],"Chess is a board game; the others use a ball."],
+[["pizza","spaghetti","lasagne","sushi"],["пицца","спагетти","лазанья","суши"],"Sushi is Japanese; the others are Italian."],
+[["cook","bake","fry","swim"],["готовить","печь","жарить","плавать"],"Swim is not cooking; the others are."],
+[["fridge","oven","kettle","carpet"],["холодильник","духовка","чайник","ковёр"],"Carpet is not a kitchen thing; the others are."],
+[["mountain","hill","cliff","beach"],["гора","холм","утёс","пляж"],"Beach is flat; the others are high places."],
+[["expensive","cheap","free","crowded"],["дорогой","дешёвый","бесплатный","переполненный"],"Crowded is not about price; the others are."],
+[["quiet","silent","calm","loud"],["тихий","безмолвный","спокойный","громкий"],"Loud is the opposite; the others mean not noisy."],
+[["jacket","scarf","hat","pocket"],["куртка","шарф","шляпа","карман"],"Pocket is part of clothes; the others are clothes."],
+[["Monday","July","Friday","Saturday"],["понедельник","июль","пятница","суббота"],"July is a month; the others are days."],
+[["letter","postcard","parcel","phone"],["письмо","открытка","посылка","телефон"],"Phone is a device; the others are sent by post."],
+[["dentist","nurse","pharmacist","painter"],["стоматолог","медсестра","фармацевт","художник"],"Painter does not work in health; the others do."],
+[["swim","dive","sail","fly"],["плавать","нырять","плыть на лодке","летать"],"Fly is in the air; the others are on water."],
+[["fever","cough","headache","gym"],["температура","кашель","головная боль","спортзал"],"Gym is a place; the others are health problems."],
+[["museum","gallery","exhibition","stadium"],["музей","галерея","выставка","стадион"],"Stadium is for sport; the others are for art or history."],
+[["hotel","hostel","campsite","bank"],["отель","хостел","кемпинг","банк"],"Bank is not for sleeping; the others are."],
+[["village","town","city","sea"],["деревня","городок","город","море"],"Sea is water; the others are places where people live."],
+[["wedding","birthday","party","homework"],["свадьба","день рождения","вечеринка","домашнее задание"],"Homework is not a celebration; the others are."],
+[["sugar","honey","chocolate","pepper"],["сахар","мёд","шоколад","перец"],"Pepper is hot or spicy; the others are sweet."],
+[["tidy","clean","neat","dirty"],["аккуратный","чистый","опрятный","грязный"],"Dirty is the opposite; the others mean clean."],
+[["clever","smart","intelligent","rude"],["умный","смышлёный","интеллектуальный","грубый"],"Rude is not about intelligence; the others are."],
+[["arrive","leave","depart","go away"],["прибывать","уходить","отправляться","уезжать"],"Arrive means come; the others mean go."],
+[["win","lose","draw","buy"],["выигрывать","проигрывать","сыграть вничью","покупать"],"Buy is not about a game result; the others are."],
+[["lion","tiger","leopard","rabbit"],["лев","тигр","леопард","кролик"],"Rabbit is small and gentle; the others are big cats."],
+[["petrol","engine","wheel","pillow"],["бензин","двигатель","колесо","подушка"],"Pillow is not a car part; the others are."],
+[["shy","polite","friendly","rainy"],["застенчивый","вежливый","дружелюбный","дождливый"],"Rainy is weather; the others describe people."],
+[["actor","singer","artist","farmer"],["актёр","певец","художник","фермер"],"Farmer works on a farm; the others work in art or shows."],
+[["laundry","soap","washing machine","guitar"],["стирка","мыло","стиральная машина","гитара"],"Guitar is not for washing; the others are."],
+[["spend","save","pay","remember"],["тратить","копить","платить","помнить"],"Remember is not about money; the others are."],
+[["pizza","burger","hot dog","apple"],["пицца","бургер","хот-дог","яблоко"],"Apple is a fruit; the others are fast food."],
+[["map","compass","guide","sandwich"],["карта","компас","гид","сэндвич"],"Sandwich is food; the others help you find your way."]
+]
+};
+const WAI={
+A1:[
+["owl","🦉","сова",["I work at night and sleep during the day.","I have very big eyes and can turn my head almost all the way around.","I am a bird and people say I am very wise."]],
+["cat","🐱","кошка",["I am a small animal and many people have me at home.","I say 'meow' and I like milk and fish.","I have four legs and I catch mice."]],
+["dog","🐶","собака",["I am an animal and I live with people.","I bark and I love to play with a ball.","I am a man's best friend and I say 'woof'."]],
+["fish","🐟","рыба",["I live in water.","I swim and I have no legs.","People can eat me. I can be in a river or the sea."]],
+["bird","🐦","птица",["I am an animal and I live in a tree.","I have two wings and I sing.","I can fly in the sky."]],
+["cow","🐮","корова",["I live on a farm.","I eat grass and I am big.","You get milk from me and I say 'moo'."]],
+["horse","🐴","лошадь",["I am a big animal and I am fast.","I have four legs and a long tail.","People ride me and I eat hay."]],
+["elephant","🐘","слон",["I am very big and grey.","I live in Africa or India.","I have a very long nose and big ears."]],
+["monkey","🐵","обезьяна",["I live in the jungle.","I climb trees and I am funny.","I love bananas."]],
+["rabbit","🐰","кролик",["I am a small animal with soft fur.","I have long ears and I jump.","I love carrots."]],
+["apple","🍎","яблоко",["I am food and I am sweet.","I grow on a tree and I can be red or green.","You eat me and I am a fruit; 'a day keeps the doctor away'."]],
+["banana","🍌","банан",["I am a fruit.","I am long and yellow.","Monkeys love me and you must take off my skin."]],
+["milk","🥛","молоко",["I am a drink.","I am white and I come from a cow.","Children drink me and I am in cereal."]],
+["bread","🍞","хлеб",["I am food and many people eat me every day.","I am made from flour and I am baked.","You make sandwiches and toast with me."]],
+["egg","🥚","яйцо",["I am food and I am small.","I come from a chicken and I have a shell.","You can eat me fried or boiled for breakfast."]],
+["cheese","🧀","сыр",["I am food and I am usually yellow.","I am made from milk.","Mice love me and I am on a pizza."]],
+["tea","🍵","чай",["I am a drink and I am often hot.","Many people drink me in the afternoon.","British people love me and I come in a cup with a bag."]],
+["sun","☀️","солнце",["I am in the sky and I am very big.","I am hot and yellow and I am out in the day.","I give you light and I am in the sky when it is sunny."]],
+["moon","🌙","луна",["I am in the sky.","I come out at night and I change shape.","I am round or like a banana and I shine at night."]],
+["rain","🌧️","дождь",["I am weather.","I am water and I come from clouds.","You use an umbrella when I fall."]],
+["snow","❄️","снег",["I am weather and I am in winter.","I am cold and white.","Children make a snowman with me."]],
+["tree","🌳","дерево",["I am a plant and I am big.","I have a trunk, branches and leaves.","Birds live in me and I am green."]],
+["flower","🌸","цветок",["I am a plant and I smell nice.","I can be red, yellow or pink.","You can give me as a present; a rose is one."]],
+["house","🏠","дом",["I am a building.","People live in me and I have rooms.","I have a door, windows and a roof."]],
+["bed","🛏️","кровать",["I am in a bedroom.","I am soft and big.","You sleep on me at night."]],
+["chair","🪑","стул",["I am furniture.","I have four legs and I am in a kitchen or classroom.","You sit on me."]],
+["book","📖","книга",["I am a thing with pages.","I have words and sometimes pictures.","You read me and I am in a library."]],
+["pen","🖊️","ручка",["I am a small thing.","I have ink.","You write with me."]],
+["clock","🕐","часы",["I am on a wall or on a table.","I have numbers and two hands.","I tell you the time."]],
+["key","🔑","ключ",["I am small and made of metal.","You put me in a lock.","I open a door or start a car."]],
+["phone","📱","телефон",["I am a small thing and many people have me.","I have a screen and I ring.","You call your friends with me."]],
+["car","🚗","машина",["I am a vehicle with four wheels.","I need petrol and a driver.","I drive on the road."]],
+["bus","🚌","автобус",["I am big and I have many seats.","I stop at bus stops.","Many people go to work or school in me."]],
+["plane","✈️","самолёт",["I am a vehicle.","I have two wings and a pilot.","I fly in the sky and go to an airport."]],
+["boat","⛵","лодка",["I am a vehicle.","I am on water.","You can sail or row me."]],
+["bike","🚲","велосипед",["I have two wheels.","You pedal me with your feet.","You ride me and wear a helmet."]],
+["teacher","👩‍🏫","учитель",["I am a person with a job.","I work at a school.","I help students learn and I give homework."]],
+["doctor","👨‍⚕️","врач",["I am a person with a job.","I work in a hospital.","I help sick people get better."]],
+["baby","👶","малыш",["I am a very small person.","I cry and I sleep a lot.","I drink milk and I wear a nappy."]],
+["shoes","👟","обувь",["I am clothes for your body.","I come in a pair.","You wear me on your feet."]],
+["hat","🎩","шляпа",["I am clothes.","I am on your head.","You wear me when it is sunny or cold."]],
+["ball","⚽","мяч",["I am a toy and I am round.","You kick me or throw me.","I am in football and basketball."]],
+["eye","👁️","глаз",["I am part of your body.","I am on your face and there are two of me.","You see with me."]],
+["hand","✋","рука",["I am part of your body.","I have five fingers.","You write and wave with me."]],
+["sister","👧","сестра",["I am a person in your family.","I am a girl or a woman.","We have the same parents. I am not your brother."]]
+],
+A2:[
+["umbrella","☂️","зонт",["I am a thing you take outside sometimes.","I am useful when the weather is bad.","I open over your head when it rains."]],
+["pizza","🍕","пицца",["I am food and I am round.","I come from Italy.","I have cheese and tomato and you eat me in slices."]],
+["suitcase","🧳","чемодан",["I am a thing you use when you travel.","I have wheels and a handle.","You put your clothes in me at the airport."]],
+["passport","🛂","паспорт",["I am a small book.","I have your photo and your name.","You show me at the border."]],
+["airport","🛫","аэропорт",["I am a big place.","People wait in me with suitcases.","Planes take off and land here."]],
+["hospital","🏥","больница",["I am a big building.","People go to me when they are very ill.","Doctors and nurses work in me."]],
+["pharmacy","💊","аптека",["I am a shop.","You go there when you have a cold or a headache.","You buy medicine in me."]],
+["library","📚","библиотека",["I am a quiet place.","I have thousands of books.","You can borrow books from me for free."]],
+["museum","🏛️","музей",["I am a building that tourists visit.","I have old things and paintings.","You see history and art in me."]],
+["cinema","🎬","кинотеатр",["I am a place where people go in the evening.","It is dark inside and I have a big screen.","You eat popcorn and watch a film in me."]],
+["supermarket","🛒","супермаркет",["I am a big shop.","I sell food, drinks and many other things.","You push a trolley in me."]],
+["restaurant","🍽️","ресторан",["I am a place with tables and chairs.","A waiter brings you a menu.","You eat dinner in me and pay the bill."]],
+["kitchen","🍳","кухня",["I am a room in a house.","I have a fridge and an oven.","You cook food in me."]],
+["bathroom","🛁","ванная",["I am a room in a house.","I have a sink and a toilet.","You take a shower or a bath in me."]],
+["fridge","🧊","холодильник",["I am in the kitchen.","I am cold inside.","You keep milk and cheese in me."]],
+["sofa","🛋️","диван",["I am big and soft.","I am in a living room.","You sit or lie on me to watch TV."]],
+["mirror","🪞","зеркало",["I am on a wall or in a bathroom.","I am made of glass.","You look at your face in me."]],
+["towel","🧖","полотенце",["I am soft and I am in the bathroom.","I am made of cotton.","You dry your body with me."]],
+["camera","📷","фотоаппарат",["I am a thing tourists carry.","I have a button and a lens.","You take photos with me."]],
+["ticket","🎫","билет",["I am a small piece of paper or a code on a phone.","You need me for a train, a plane or a concert.","You buy me before a trip."]],
+["wallet","👛","кошелёк",["I am small and I go in your pocket.","I am made of leather.","You keep money and cards in me."]],
+["map","🗺️","карта",["I am a picture of a place.","I show roads, rivers and cities.","You use me when you are lost."]],
+["bridge","🌉","мост",["I am a long structure.","I go over a river or a road.","Cars and people walk across me."]],
+["mountain","⛰️","гора",["I am very big and I am in nature.","I am high and sometimes I have snow.","People climb me."]],
+["beach","🏖️","пляж",["I am a place near water.","I am good in summer.","I have sand and you swim next to me."]],
+["island","🏝️","остров",["I am a piece of land.","I am small and I have water all around me.","You need a boat or a plane to get to me."]],
+["tent","⛺","палатка",["I am a thing for outdoors.","I am made of cloth and you carry me in a bag.","You sleep in me when you go camping."]],
+["scarf","🧣","шарф",["I am clothes and I am long.","I am warm and soft.","You wear me round your neck in winter."]],
+["gloves","🧤","перчатки",["I am clothes and I come in a pair.","I have five parts.","You wear me on your hands when it is cold."]],
+["jacket","🧥","куртка",["I am clothes.","I have sleeves and pockets.","You wear me over a shirt when it is cool."]],
+["ring","💍","кольцо",["I am small and round.","I can be made of gold or silver.","You wear me on your finger, for example on your wedding day."]],
+["guitar","🎸","гитара",["I make music.","I have six strings.","You play me with your fingers."]],
+["piano","🎹","пианино",["I am a big musical instrument.","I have black and white keys.","You sit and play me with your hands."]],
+["football","⚽","футбол",["I am a sport.","Two teams play me with eleven players each.","You score goals with a ball and your feet."]],
+["birthday","🎂","день рождения",["I am a special day.","I come once a year and people give you presents.","You have a cake with candles on me."]],
+["wedding","💒","свадьба",["I am a big party.","I have a bride and a groom.","Two people get married on me."]],
+["dentist","🦷","стоматолог",["I am a person with an important job.","I work with your mouth.","You visit me when you have a problem with a tooth."]],
+["nurse","👩‍⚕️","медсестра",["I work in a hospital.","I take care of patients.","I help the doctor."]],
+["chef","👨‍🍳","шеф-повар",["I am a person who works in a restaurant.","I wear a white hat.","I cook food for guests."]],
+["pilot","👨‍✈️","пилот",["I have an exciting job.","I wear a uniform and sit in front.","I fly a plane."]],
+["police","👮","полиция",["We are people with a job and we wear a uniform.","We help people and stop bad people.","You call us on an emergency number."]],
+["coffee","☕","кофе",["I am a drink.","I am hot and brown.","Many people drink me in the morning to wake up."]],
+["soap","🧼","мыло",["I am in the bathroom.","I smell nice and I make bubbles.","You use me to wash your hands."]],
+["bank","🏦","банк",["I am a place in the city.","I keep money and I give cards.","You can get cash and open an account in me."]],
+["hotel","🏨","отель",["I am a building for tourists.","I have many rooms and a reception.","You sleep in me when you travel."]]
+]
+};
+const FSRB={},OOOB={},WAIB={};
+for(const L of ["A1","A2"]){
+ FSRB[L]=FSR[L].map(q=>({id:q[0],text:q[0],ru:q[1],ex:q[2]}));
+ OOOB[L]=OOO[L].map(q=>({id:q[0].join("|"),words:q[0],ru:q[1],expl:q[2]}));
+ WAIB[L]=WAI[L].map(q=>({id:q[0],word:q[0],emoji:q[1],ru:q[2],clues:q[3]}));
+}
+/* ================= SHARED ================= */
+const $=id=>document.getElementById(id);
+const LEVEL_NAMES={A1:"BEGINNER",A2:"ELEMENTARY",B1:"INTERMEDIATE",B2:"UPPER-INTERMEDIATE"};
+const SCREENS=["hub","menu","game","results","fsrMenu","fsrGame","fsrResults","oooMenu","oooGame","oooResults","waiMenu","waiGame","waiResults"];
+function show(id){SCREENS.forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function selectGroup(id,key){$(id).querySelectorAll(".choice").forEach(b=>b.classList.toggle("active",b.dataset.value===key))}
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch{return {}}}
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+function markUsed(key,level,id){const u=loadJSON(key);u[level]=[...new Set([...(u[level]||[]),id])];saveJSON(key,u)}
+/* pick `count` cards (or all fresh when count is null), no repeats across sessions until the level is exhausted */
+function pickDeck(key,level,all,count){
+ const u=loadJSON(key),set=new Set(u[level]||[]);
+ let fresh=shuffle(all.filter(c=>!set.has(c.id)));
+ if(count===null){
+  if(!fresh.length){u[level]=[];saveJSON(key,u);fresh=shuffle([...all])}
+  return fresh;
+ }
+ if(fresh.length>=count)return fresh.slice(0,count);
+ const extra=shuffle(all.filter(c=>set.has(c.id))).slice(0,Math.min(count,all.length)-fresh.length);
+ if(extra.length){u[level]=[];saveJSON(key,u)}
+ return fresh.concat(extra);
+}
+const KEYS={wr:"wordrush-used-v1",fsr:"fsr-used-v1",ooo:"ooo-used-v1",wai:"wai-used-v1"};
+function usedCount(key,level){return (loadJSON(key)[level]||[]).length}
+function updateHub(){
+ const wrT=Object.values(BANK).reduce((s,a)=>s+a.length,0),wrU=Object.keys(BANK).reduce((s,l)=>s+usedCount(KEYS.wr,l),0);
+ const sum=(key,B)=>["A1","A2"].reduce((s,l)=>s+usedCount(key,l),0)+" / "+["A1","A2"].reduce((s,l)=>s+B[l].length,0);
+ $("hubProgWr").textContent=`${wrU} / ${wrT} words used`;
+ $("hubProgFsr").textContent=`${sum(KEYS.fsr,FSRB)} cards used`;
+ $("hubProgOoo").textContent=`${sum(KEYS.ooo,OOOB)} sets used`;
+ $("hubProgWai").textContent=`${sum(KEYS.wai,WAIB)} riddles used`;
+}
+/* ---- audio ---- */
+let actx=null;
+function ensureAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=actx||new C();if(actx.state==="suspended"){const p=actx.resume();if(p&&p.catch)p.catch(()=>{})}}catch{actx=null}}
+document.addEventListener("pointerdown",ensureAudio,{passive:true});document.addEventListener("keydown",ensureAudio);
+function beep(f,t0,d,v){if(!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,actx.currentTime+t0);g.gain.exponentialRampToValueAtTime(v,actx.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t0+d);o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+d+.02)}catch{}}
+function playEndSound(){ensureAudio();if(!actx)return;[660,520,390].forEach((f,n)=>beep(f,n*.18,.24,.2))}
+function sndOk(){ensureAudio();[523,784].forEach((f,n)=>beep(f,n*.1,.18,.16))}
+function sndBad(){ensureAudio();[300,220].forEach((f,n)=>beep(f,n*.12,.2,.16))}
+function sndTick(){ensureAudio();beep(520,0,.08,.08)}
+/* ---- leave / navigation ---- */
+let wrTimerOn=false;
+function stopAll(){
+ roundActive=false;clearInterval(interval);interval=null;
+ F.active=false;clearInterval(F.iv);F.iv=null;
+ O.active=false;clearInterval(O.iv);O.iv=null;
+ W.active=false;
+}
+function goHub(){stopAll();updateHub();show("hub")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-back]");if(b)goHub()});
+$("hub").addEventListener("click",e=>{const c=e.target.closest("[data-game]");if(!c)return;ensureAudio();const g=c.dataset.game;
+ if(g==="wr"){updateProgressInfo();show("menu")}
+ else if(g==="fsr"){fsrInfo();show("fsrMenu")}
+ else if(g==="ooo"){oooInfo();show("oooMenu")}
+ else if(g==="wai"){waiInfo();show("waiMenu")}
+});
+function resultRow(left1,left2,badgeText,badgeClass){
+ const row=document.createElement("div");row.className="result-row";
+ const left=document.createElement("div"),w=document.createElement("div"),t=document.createElement("div"),badge=document.createElement("span");
+ w.className="result-word";w.textContent=left1;t.className="translation";t.textContent=left2;left.append(w,t);
+ badge.className="status "+badgeClass;badge.textContent=badgeText;row.append(left,badge);return row;
+}
+
+/* ================= WORD RUSH (original) ================= */
+let skipPen=false,level="A1",duration=60,redEnabled=true,deck=[],current=null,score=0,history=[],seconds=60,interval=null,startedAt=0,lastBeep=-1,roundActive=false;
+function getUsed(){return loadJSON(KEYS.wr)}
+function saveUsed(v){saveJSON(KEYS.wr,v)}
+$("levels").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){level=b.dataset.value;selectGroup("levels",level);updateProgressInfo()}});
+$("durations").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){duration=Number(b.dataset.value);selectGroup("durations",String(duration))}});
+$("toggle2").addEventListener("click",()=>{skipPen=!skipPen;$("toggle2").classList.toggle("on",skipPen);$("toggle2").setAttribute("aria-checked",String(skipPen))});
+$("toggle").addEventListener("click",()=>{redEnabled=!redEnabled;$("toggle").classList.toggle("on",redEnabled);$("toggle").setAttribute("aria-checked",String(redEnabled))});
+function updateProgressInfo(){const used=getUsed()[level]||[];$("progressInfo").textContent=`${used.length} / ${BANK[level].length} ${level} words used on this device.`}
+$("reset").addEventListener("click",()=>{saveUsed({});updateProgressInfo()});
+function startGame(){ensureAudio();lastBeep=-1;clearInterval(interval);roundActive=true;
+ const used=getUsed(),usedSet=new Set(used[level]||[]);let fresh=BANK[level].filter(w=>!usedSet.has(w.word));
+ if(!fresh.length){used[level]=[];saveUsed(used);fresh=[...BANK[level]]}
+ deck=shuffle([...fresh]);score=0;history=[];seconds=duration;$("score").textContent="0";$("played").textContent="0";$("timer").textContent=seconds;$("timer").classList.remove("danger");$("progressBar").style.width="0%";show("game");nextCard();startedAt=Date.now();clearInterval(interval);interval=setInterval(tick,250)
+}
+function nextCard(){
+ if(!deck.length){endGame();return}
+ current=deck.pop();$("cardLevel").textContent=`${level} • ${LEVEL_NAMES[level]}`;$("word").textContent=current.word;$("pos").textContent=current.pos;$("taboo").classList.toggle("hidden",!redEnabled);$("red").classList.toggle("hidden",!redEnabled);document.querySelector("#game .actions").classList.toggle("two",!redEnabled);$("skipLbl").textContent=(skipPen?"−1":"0")+" points · ↓";$("tabooWords").innerHTML="";
+ if(redEnabled)current.taboo.forEach(w=>{const s=document.createElement("span");s.textContent=w;$("tabooWords").appendChild(s)});
+ $("progressBar").style.width=`${(history.length/(history.length+deck.length+1))*100}%`;
+ const d=document.querySelector("#game details");d.open=false
+}
+function act(status,points){if(!roundActive||!current||$("game").classList.contains("hidden"))return;score+=points;$("score").textContent=score;history.push({...current,status});$("played").textContent=history.length;markUsed(KEYS.wr,level,current.word);current=null;nextCard()}
+$("guessed").addEventListener("click",()=>act("guessed",1));$("skip").addEventListener("click",()=>act("skipped",skipPen?-1:0));$("red").addEventListener("click",()=>act("redword",-1));
+function tick(){if(!roundActive||$("game").classList.contains("hidden")){clearInterval(interval);return}const elapsed=(Date.now()-startedAt)/1000;seconds=Math.max(0,duration-Math.floor(elapsed));$("timer").textContent=seconds;$("timer").classList.toggle("danger",seconds<=10);if(seconds<=10&&seconds>0&&seconds!==lastBeep){lastBeep=seconds;if(actx)beep(520,0,.08,.08)}if(seconds<=0)endGame(true)}
+function endGame(timeUp){if(!roundActive)return;roundActive=false;clearInterval(interval);interval=null;current=null;if(timeUp)playEndSound();show("results");$("finalScore").textContent=score>0?`+${score}`:String(score);const g=history.filter(x=>x.status==="guessed").length,s=history.filter(x=>x.status==="skipped").length,r=history.filter(x=>x.status==="redword").length;$("resultSummary").textContent=`${g} guessed · ${s} skipped · ${r} red word penalties · ${history.length} cards played`;
+$("resultList").innerHTML="";if(!history.length){$("resultList").innerHTML='<div class="empty">No cards played this round.</div>';return}
+history.forEach(item=>{$("resultList").append(resultRow(item.word,item.ru,({guessed:"Отгадано",skipped:"Пропущено",redword:"Красное слово"})[item.status],item.status))})
+}
+$("start").addEventListener("click",startGame);$("again").addEventListener("click",startGame);$("home").addEventListener("click",()=>{roundActive=false;clearInterval(interval);show("menu");updateProgressInfo()});
+document.addEventListener("keydown",e=>{if(!roundActive||$("game").classList.contains("hidden")||e.repeat)return;if(e.key==="ArrowRight"){e.preventDefault();act("guessed",1)}else if(e.key==="ArrowDown"){e.preventDefault();act("skipped",skipPen?-1:0)}else if(e.key==="ArrowLeft"&&redEnabled){e.preventDefault();act("redword",-1)}});
+
+/* ================= 5 SECONDS RULE ================= */
+const F={level:"A1",secs:10,count:10,deck:[],idx:0,score:0,hist:[],t0:0,iv:null,over:false,active:false,lastTick:-1};
+$("fsrLevels").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){F.level=b.dataset.value;selectGroup("fsrLevels",F.level);fsrInfo()}});
+$("fsrSecs").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){F.secs=Number(b.dataset.value);selectGroup("fsrSecs",String(F.secs))}});
+$("fsrCount").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){F.count=Number(b.dataset.value);selectGroup("fsrCount",String(F.count))}});
+function fsrInfo(){$("fsrInfo").textContent=`${usedCount(KEYS.fsr,F.level)} / ${FSRB[F.level].length} ${F.level} cards used on this device.`}
+$("fsrReset").addEventListener("click",()=>{saveJSON(KEYS.fsr,{});fsrInfo()});
+function fsrStart(){
+ ensureAudio();clearInterval(F.iv);
+ F.deck=pickDeck(KEYS.fsr,F.level,FSRB[F.level],F.count);F.idx=0;F.score=0;F.hist=[];F.active=true;
+ $("fsrScore").textContent="0";show("fsrGame");fsrCard();
+}
+function fsrCard(){
+ if(F.idx>=F.deck.length){fsrEnd();return}
+ const c=F.deck[F.idx];
+ $("fsrLevelTag").textContent=`${F.level} • ${LEVEL_NAMES[F.level]}`;$("fsrPrompt").textContent=c.text;$("fsrTimeUp").textContent="";
+ $("fsrHint").innerHTML="";const b1=document.createElement("div"),b2=document.createElement("div");
+ b1.innerHTML="<b>По-русски:</b> ";b1.append(document.createTextNode(c.ru));b2.innerHTML="<b>Examples:</b> ";b2.append(document.createTextNode(c.ex));$("fsrHint").append(b1,b2);
+ $("fsrDetails").open=false;
+ $("fsrPos").textContent=`${F.idx+1}/${F.deck.length}`;$("fsrBar").style.width=`${(F.idx/F.deck.length)*100}%`;
+ F.over=false;F.lastTick=-1;F.t0=Date.now();$("fsrTimer").textContent=F.secs;$("fsrTimer").classList.remove("danger");
+ clearInterval(F.iv);F.iv=setInterval(fsrTick,100);
+ const card=$("fsrCard");card.style.animation="none";void card.offsetWidth;card.style.animation="";
+}
+function fsrTick(){
+ if(!F.active||$("fsrGame").classList.contains("hidden")){clearInterval(F.iv);return}
+ const left=Math.max(0,F.secs-(Date.now()-F.t0)/1000),shown=Math.ceil(left);
+ $("fsrTimer").textContent=shown;$("fsrTimer").classList.toggle("danger",left<=3);
+ if(left>0&&left<=3&&shown!==F.lastTick){F.lastTick=shown;sndTick()}
+ if(left<=0&&!F.over){F.over=true;clearInterval(F.iv);F.iv=null;playEndSound();$("fsrTimeUp").textContent="⏰ Time's up!"}
+}
+function fsrAct(done){
+ if(!F.active||$("fsrGame").classList.contains("hidden"))return;
+ const c=F.deck[F.idx];if(!c)return;
+ if(done){F.score++;sndOk()}
+ F.hist.push({...c,status:done?"done":"failed"});markUsed(KEYS.fsr,F.level,c.id);
+ $("fsrScore").textContent=F.score;F.idx++;fsrCard();
+}
+function fsrEnd(){
+ if(!F.active)return;F.active=false;clearInterval(F.iv);F.iv=null;show("fsrResults");
+ $("fsrFinal").textContent=`${F.score} / ${F.hist.length}`;
+ const d=F.hist.filter(x=>x.status==="done").length;
+ $("fsrSummary").textContent=`${d} done · ${F.hist.length-d} failed or skipped · ${F.hist.length} cards played`;
+ $("fsrList").innerHTML="";
+ if(!F.hist.length){$("fsrList").innerHTML='<div class="empty">No cards played this round.</div>';return}
+ F.hist.forEach(h=>$("fsrList").append(resultRow(h.text,h.ru,h.status==="done"?"Готово +1":"Не вышло 0",h.status)));
+}
+$("fsrStart").addEventListener("click",fsrStart);$("fsrAgain").addEventListener("click",fsrStart);
+$("fsrHome").addEventListener("click",()=>{F.active=false;clearInterval(F.iv);fsrInfo();show("fsrMenu")});
+$("fsrDone").addEventListener("click",()=>fsrAct(true));$("fsrFail").addEventListener("click",()=>fsrAct(false));
+document.addEventListener("keydown",e=>{if(!F.active||$("fsrGame").classList.contains("hidden")||e.repeat)return;if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();fsrAct(true)}else if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault();fsrAct(false)}});
+
+/* ================= ODD ONE OUT ================= */
+const O={level:"A1",mode:"practice",deck:[],idx:0,score:0,hist:[],iv:null,active:false,answered:false,t0:0,items:[],cur:null,lastBeep:-1};
+$("oooLevels").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){O.level=b.dataset.value;selectGroup("oooLevels",O.level);oooInfo()}});
+$("oooModes").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){O.mode=b.dataset.value;selectGroup("oooModes",O.mode)}});
+function oooInfo(){$("oooInfo").textContent=`${usedCount(KEYS.ooo,O.level)} / ${OOOB[O.level].length} ${O.level} sets used on this device.`}
+$("oooReset").addEventListener("click",()=>{saveJSON(KEYS.ooo,{});oooInfo()});
+function oooStart(){
+ ensureAudio();clearInterval(O.iv);
+ O.deck=pickDeck(KEYS.ooo,O.level,OOOB[O.level],null);O.idx=0;O.score=0;O.hist=[];O.active=true;O.lastBeep=-1;
+ $("oooScore").textContent="0";$("oooPlayed").textContent="0";
+ show("oooGame");
+ if(O.mode==="blitz"){O.t0=Date.now();$("oooTimer").textContent="60";$("oooTimer").classList.remove("danger");O.iv=setInterval(oooTick,250)}
+ else{$("oooTimer").textContent="--";$("oooTimer").classList.remove("danger")}
+ oooCard();
+}
+function oooTick(){
+ if(!O.active||$("oooGame").classList.contains("hidden")){clearInterval(O.iv);return}
+ const left=Math.max(0,60-Math.floor((Date.now()-O.t0)/1000));
+ $("oooTimer").textContent=left;$("oooTimer").classList.toggle("danger",left<=10);
+ if(left<=10&&left>0&&left!==O.lastBeep){O.lastBeep=left;sndTick()}
+ if(left<=0)oooEnd(true);
+}
+function oooCard(){
+ if(O.idx>=O.deck.length){oooEnd(false);return}
+ const c=O.deck[O.idx];O.cur=c;O.answered=false;
+ O.items=shuffle(c.words.map((w,i)=>({w,ru:c.ru[i],odd:i===3})));
+ $("oooLevelTag").textContent=`${O.level} • TAP THE ODD WORD`;
+ const g=$("oooGrid");g.innerHTML="";
+ O.items.forEach((it,i)=>{const b=document.createElement("button");b.className="odd";b.dataset.i=i;b.textContent=it.w;g.appendChild(b)});
+ $("oooFb").classList.add("hidden");$("oooNext").classList.add("hidden");
+ $("oooBar").style.width=`${(O.idx/O.deck.length)*100}%`;
+}
+function oooPick(i){
+ if(!O.active||O.answered||!O.cur)return;
+ const it=O.items[i];if(!it)return;
+ O.answered=true;const ok=it.odd;
+ if(ok){O.score++;sndOk()}else sndBad();
+ const btns=$("oooGrid").querySelectorAll(".odd");
+ btns.forEach((b,k)=>{b.disabled=true;if(O.items[k].odd)b.classList.add("ok");else if(k===i)b.classList.add("bad")});
+ const odd=O.items.find(x=>x.odd);
+ $("oooVerdict").className="verdict "+(ok?"ok":"bad");
+ $("oooVerdict").textContent=ok?"✓ Correct!":`✕ Not quite — the odd one is "${odd.w}".`;
+ $("oooExpl").textContent=O.cur.expl;
+ const ch=$("oooChips");ch.innerHTML="";
+ O.items.forEach(x=>{const s=document.createElement("span");s.textContent=`${x.w} — ${x.ru}`;ch.appendChild(s)});
+ $("oooFb").classList.remove("hidden");
+ $("oooNext").textContent=(O.idx+1>=O.deck.length)?"See results →":"Next →";$("oooNext").classList.remove("hidden");
+ O.hist.push({id:O.cur.id,words:O.cur.words,ru:O.cur.ru,odd:odd.w,oddRu:odd.ru,expl:O.cur.expl,status:ok?"correct":"wrong"});
+ markUsed(KEYS.ooo,O.level,O.cur.id);
+ $("oooScore").textContent=O.score;$("oooPlayed").textContent=O.hist.length;
+}
+function oooNext(){if(!O.active||!O.answered)return;O.idx++;oooCard()}
+function oooEnd(timeUp){
+ if(!O.active)return;O.active=false;clearInterval(O.iv);O.iv=null;if(timeUp)playEndSound();
+ show("oooResults");
+ $("oooFinal").textContent=`${O.score} / ${O.hist.length}`;
+ $("oooSummary").textContent=`${O.hist.length?Math.round(O.score/O.hist.length*100):0}% accuracy · ${O.mode==="blitz"?"Blitz":"Practice"} · ${O.level}`;
+ $("oooList").innerHTML="";
+ if(!O.hist.length){$("oooList").innerHTML='<div class="empty">No sets answered this round.</div>';return}
+ O.hist.forEach(h=>$("oooList").append(resultRow(`Odd: ${h.odd} (${h.oddRu})`,`${h.words.join(", ")} — ${h.expl}`,h.status==="correct"?"Верно":"Ошибка",h.status)));
+}
+$("oooGrid").addEventListener("click",e=>{const b=e.target.closest(".odd");if(b)oooPick(Number(b.dataset.i))});
+$("oooNext").addEventListener("click",oooNext);
+$("oooFinish").addEventListener("click",()=>oooEnd(false));
+$("oooStart").addEventListener("click",oooStart);$("oooAgain").addEventListener("click",oooStart);
+$("oooHome").addEventListener("click",()=>{O.active=false;clearInterval(O.iv);oooInfo();show("oooMenu")});
+document.addEventListener("keydown",e=>{if(!O.active||$("oooGame").classList.contains("hidden")||e.repeat)return;
+ if(["1","2","3","4"].includes(e.key)){oooPick(Number(e.key)-1)}
+ else if((e.key==="Enter"||e.key===" ")&&O.answered){e.preventDefault();oooNext()}});
+
+/* ================= WHO AM I ================= */
+const W={level:"A1",count:10,deck:[],idx:0,score:0,hist:[],clues:1,answered:false,active:false,cur:null};
+$("waiLevels").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){W.level=b.dataset.value;selectGroup("waiLevels",W.level);waiInfo()}});
+$("waiCount").addEventListener("click",e=>{const b=e.target.closest("button[data-value]");if(b){W.count=Number(b.dataset.value);selectGroup("waiCount",String(W.count))}});
+function waiInfo(){$("waiInfo").textContent=`${usedCount(KEYS.wai,W.level)} / ${WAIB[W.level].length} ${W.level} riddles used on this device.`}
+$("waiReset").addEventListener("click",()=>{saveJSON(KEYS.wai,{});waiInfo()});
+function waiStart(){
+ ensureAudio();
+ W.deck=pickDeck(KEYS.wai,W.level,WAIB[W.level],W.count);W.idx=0;W.score=0;W.hist=[];W.active=true;
+ $("waiScore").textContent="0";show("waiGame");waiCard();
+}
+function waiRenderClues(all){
+ const box=$("waiClues");box.innerHTML="";
+ const n=all?3:W.clues;
+ for(let i=0;i<n;i++){const d=document.createElement("div");d.className="clue"+(all&&i>=W.clues?" dim":"");const s=document.createElement("small");s.textContent=`CLUE ${i+1} · ${3-i} PT${3-i>1?"S":""}`;d.append(s,document.createTextNode(W.cur.clues[i]));box.appendChild(d)}
+}
+function waiCard(){
+ if(W.idx>=W.deck.length){waiEnd();return}
+ W.cur=W.deck[W.idx];W.clues=1;W.answered=false;
+ $("waiLevelTag").textContent=`${W.level} • ${LEVEL_NAMES[W.level]}`;$("waiEmoji").textContent="❓";$("waiHeading").classList.remove("hidden");
+ $("waiReveal").classList.add("hidden");waiRenderClues(false);
+ $("waiActions").classList.remove("hidden");$("waiNext").classList.add("hidden");
+ waiUpdateButtons();
+ $("waiPos").textContent=`${W.idx+1}/${W.deck.length}`;$("waiBar").style.width=`${(W.idx/W.deck.length)*100}%`;
+}
+function waiUpdateButtons(){
+ const pts=4-W.clues;$("waiPts").textContent=`${pts} pt${pts>1?"s":""}`;
+ $("waiGuessLbl").textContent=`+${pts} point${pts>1?"s":""}`;
+ const more=W.clues<3;$("waiNextClue").disabled=!more;
+ $("waiNextLbl").textContent=more?`${pts} → ${pts-1} points`:"No more clues";
+}
+function waiNextClue(){if(!W.active||W.answered||W.clues>=3)return;W.clues++;waiRenderClues(false);waiUpdateButtons();sndTick()}
+function waiResolve(guessed){
+ if(!W.active||W.answered)return;W.answered=true;
+ const pts=guessed?4-W.clues:0;W.score+=pts;
+ if(guessed)sndOk();else sndBad();
+ W.hist.push({...W.cur,pts,clues:W.clues,status:guessed?(pts===3?"correct":"partial"):"gaveup"});
+ markUsed(KEYS.wai,W.level,W.cur.id);
+ $("waiScore").textContent=W.score;
+ $("waiEmoji").textContent=W.cur.emoji;$("waiHeading").classList.add("hidden");
+ $("waiWord").textContent=W.cur.word;$("waiRu").textContent=W.cur.ru;
+ $("waiBadge").textContent=guessed?`+${pts} point${pts>1?"s":""}`:"0 points";
+ $("waiReveal").classList.remove("hidden");waiRenderClues(true);
+ $("waiActions").classList.add("hidden");
+ $("waiNext").textContent=(W.idx+1>=W.deck.length)?"See results →":"Next →";$("waiNext").classList.remove("hidden");
+ $("waiPts").textContent=guessed?`+${pts}`:"0";
+}
+function waiNext(){if(!W.active||!W.answered)return;W.idx++;waiCard()}
+function waiEnd(){
+ if(!W.active)return;W.active=false;show("waiResults");playEndSound();
+ const max=W.deck.length*3;
+ $("waiFinal").textContent=`${W.score} / ${max}`;
+ const g=W.hist.filter(h=>h.status!=="gaveup").length;
+ $("waiSummary").textContent=`${g} guessed · ${W.hist.length-g} given up · ${W.hist.length} riddles · ${W.level}`;
+ $("waiList").innerHTML="";
+ if(!W.hist.length){$("waiList").innerHTML='<div class="empty">No riddles played this round.</div>';return}
+ W.hist.forEach(h=>$("waiList").append(resultRow(`${h.emoji} ${h.word}`,`${h.ru} · clues used: ${h.clues}`,h.status==="gaveup"?"Сдался 0":`+${h.pts}`,h.status)));
+}
+$("waiNextClue").addEventListener("click",waiNextClue);
+$("waiGuess").addEventListener("click",()=>waiResolve(true));
+$("waiGiveUp").addEventListener("click",()=>waiResolve(false));
+$("waiNext").addEventListener("click",waiNext);
+$("waiStart").addEventListener("click",waiStart);$("waiAgain").addEventListener("click",waiStart);
+$("waiHome").addEventListener("click",()=>{W.active=false;waiInfo();show("waiMenu")});
+document.addEventListener("keydown",e=>{if(!W.active||$("waiGame").classList.contains("hidden")||e.repeat)return;
+ if(W.answered){if(e.key==="Enter"||e.key===" "||e.key==="ArrowRight"){e.preventDefault();waiNext()}return}
+ if(e.key==="ArrowDown"||e.key==="n"){e.preventDefault();waiNextClue()}
+ else if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();waiResolve(true)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();waiResolve(false)}});
+
+/* ================= AVATAR EASTER EGG ================= */
+(()=>{const a=$("avatar"),b=$("bubble");let t=null;
+a.addEventListener("click",()=>{const on=b.classList.toggle("show");clearTimeout(t);if(on)t=setTimeout(()=>b.classList.remove("show"),2800)});
+document.addEventListener("pointerdown",e=>{if(b.classList.contains("show")&&!a.contains(e.target)){clearTimeout(t);b.classList.remove("show")}});
+})();
+updateHub();show("hub");
+</script>
+<div class="pwa-toast" id="pwaToast" role="status" aria-live="polite"><span id="pwaMsg"></span><button type="button" id="pwaAct" class="hidden">Reload</button><button type="button" class="x" id="pwaX" aria-label="Close">✕</button></div>
+<script>
+/* ===== PWA: service worker registration ===== */
+(()=>{
+ "use strict";
+ const toast=document.getElementById("pwaToast"),msg=document.getElementById("pwaMsg"),act=document.getElementById("pwaAct"),x=document.getElementById("pwaX");
+ let timer=null;
+ function notify(text,actionLabel,onAction,autoHide){
+  msg.textContent=text;
+  if(actionLabel){act.textContent=actionLabel;act.classList.remove("hidden");act.onclick=onAction}else{act.classList.add("hidden");act.onclick=null}
+  toast.classList.add("show");clearTimeout(timer);
+  if(autoHide)timer=setTimeout(()=>toast.classList.remove("show"),autoHide);
+ }
+ x.addEventListener("click",()=>toast.classList.remove("show"));
+ if(!("serviceWorker" in navigator))return;
+ if(location.protocol!=="https:"&&location.protocol!=="http:")return; /* file:// — no service workers */
+ let reloading=false;
+ const hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!hadController||reloading)return; /* first install: nothing to reload */
+  notify("A new version is ready.","Reload",()=>{reloading=true;location.reload()});
+ });
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(reg=>{
+   reg.addEventListener("updatefound",()=>{
+    const w=reg.installing;if(!w)return;
+    w.addEventListener("statechange",()=>{
+     if(w.state==="activated"&&!hadController)notify("✓ Ready to play offline.",null,null,5000);
+    });
+   });
+   if(reg.active&&hadController){try{reg.update()}catch(e){}}
+  }).catch(err=>{
+   console.warn("Service worker registration failed:",err);
+  });
+ });
+ window.addEventListener("offline",()=>notify("You are offline — the game still works.",null,null,3500));
+})();
+</script>
+</body>
+</html>
